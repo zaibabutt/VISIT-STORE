@@ -1,0 +1,206 @@
+
+.sunglasses-details-page {
+  padding: 55px 5%;
+  background: #fff;
+  min-height: 70vh;
+}
+
+.sunglasses-details-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 55px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.sunglasses-gallery {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.sunglasses-thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sunglasses-thumbnails img {
+  width: 75px;
+  height: 90px;
+  object-fit: contain;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.sunglasses-thumbnails img.active {
+  border: 2px solid #174b78;
+}
+
+.sunglasses-main-image {
+  flex: 1;
+  height: 520px;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sunglasses-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sunglasses-information {
+  padding: 10px 0;
+}
+
+.sunglasses-category {
+  color: #777;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sunglasses-information h1 {
+  font-size: 32px;
+  margin: 12px 0;
+  color: #111;
+}
+
+.sunglasses-price {
+  font-size: 23px;
+  font-weight: 600;
+  color: #174b78;
+}
+
+.sunglasses-description-text {
+  color: #666;
+  line-height: 1.7;
+  margin: 22px 0;
+}
+
+.sunglasses-details-options {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 18px 0;
+  margin: 20px 0;
+}
+
+.sunglasses-details-options h3 {
+  margin-bottom: 12px;
+}
+
+.sunglasses-details-options p {
+  color: #555;
+  margin: 8px 0;
+}
+
+.sunglasses-add-to-cart {
+  width: 100%;
+  padding: 16px;
+  background: #174b78;
+  color: white;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.sunglasses-add-to-cart:hover {
+  background: #102f4b;
+}
+
+.sunglasses-accordions {
+  margin-top: 25px;
+}
+
+.sunglasses-accordions details {
+  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+}
+
+.sunglasses-accordions summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sunglasses-accordions details p {
+  color: #666;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.sunglasses-review-form input,
+.sunglasses-review-form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+}
+
+.sunglasses-review-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.sunglasses-star-rating button {
+  border: none;
+  background: none;
+  font-size: 25px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.sunglasses-star-rating button.selected-star {
+  color: #e5a500;
+}
+
+.sunglasses-review-form > button:last-child {
+  padding: 12px 22px;
+  background: #174b78;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.sunglasses-single-review {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+
+.sunglasses-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #174b78;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .sunglasses-details-page {
+    padding: 30px 4%;
+  }
+
+  .sunglasses-details-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .sunglasses-main-image {
+    height: 350px;
+  }
+
+  .sunglasses-thumbnails img {
+    width: 58px;
+    height: 70px;
+  }
+
+  .sunglasses-information h1 {
+    font-size: 26px;
+  }
+}

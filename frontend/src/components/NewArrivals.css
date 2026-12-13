@@ -1,0 +1,204 @@
+
+.new-arrivals-section {
+  width: 100%;
+  padding: 65px 5%;
+  background: #fff;
+  overflow: hidden;
+}
+
+
+.new-arrivals-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.new-arrivals-heading > div {
+  text-align: center;
+}
+
+.view-all-link {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #111;
+  padding-bottom: 5px;
+}
+
+
+.new-arrivals-small-title {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.new-arrivals-heading h2 {
+  color: #111;
+  font-size: 32px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.new-arrivals-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.view-all-link {
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #111;
+  padding-bottom: 5px;
+}
+
+.new-arrivals-slider-wrapper {
+  position: relative;
+}
+
+.new-arrivals-slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 15px;
+}
+
+.new-arrivals-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.arrival-product-card {
+  flex: 0 0 calc(25% - 15px);
+  min-width: 220px;
+  text-decoration: none;
+  color: #111;
+}
+
+.arrival-image-box {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #f7f7f7;
+  position: relative;
+  overflow: hidden;
+}
+
+.arrival-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.arrival-new-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #111;
+  color: white;
+  font-size: 10px;
+  padding: 6px 10px;
+  letter-spacing: 1px;
+}
+
+.arrival-product-info {
+  padding: 13px 2px;
+}
+
+.arrival-category {
+  color: #777;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.arrival-product-info h3 {
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.arrival-price {
+  color: #222;
+  font-size: 14px;
+  margin: 0;
+}
+
+.arrival-arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrival-prev {
+  left: -15px;
+}
+
+.arrival-next {
+  right: -15px;
+}
+
+.arrival-arrow:hover {
+  background: #111;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .new-arrivals-section {
+    padding: 45px 4%;
+  }
+
+  .new-arrivals-heading h2 {
+    font-size: 25px;
+  }
+
+  .new-arrivals-subtitle {
+    font-size: 12px;
+  }
+
+  .arrival-product-card {
+    flex: 0 0 65%;
+    min-width: 0;
+  }
+
+  .arrival-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .arrival-prev {
+    left: -8px;
+  }
+
+  .arrival-next {
+    right: -8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .arrival-product-card {
+    flex: 0 0 75%;
+  }
+}

@@ -1,0 +1,138 @@
+
+/* MAIN PAGE */
+
+.sunglasses-page {
+  width: 100%;
+  min-height: 60vh;
+  padding: 45px 5%;
+  background: #fff;
+}
+
+/* HEADING */
+
+.sunglasses-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sunglasses-heading p {
+  color: #174b78;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.sunglasses-heading h1 {
+  color: #111;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.sunglasses-heading span {
+  color: #777;
+  font-size: 14px;
+}
+
+/* PRODUCTS GRID */
+
+.sunglasses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* PRODUCT CARD */
+
+.sunglasses-card {
+  text-decoration: none;
+  color: #111;
+  text-align: center;
+  display: block;
+}
+
+/* PRODUCT IMAGE */
+
+.sunglasses-image {
+  width: 100%;
+  height: 280px;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+.sunglasses-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.sunglasses-card:hover img {
+  transform: scale(1.05);
+}
+
+/* PRODUCT NAME */
+
+.sunglasses-card h3 {
+  font-size: 15px;
+  margin: 15px 0 7px;
+}
+
+/* PRODUCT PRICE */
+
+.sunglasses-card p {
+  color: #174b78;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* EMPTY MESSAGE */
+
+.sunglasses-empty {
+  text-align: center;
+  padding: 65px 15px;
+}
+
+.sunglasses-empty h2 {
+  color: #174b78;
+}
+
+.sunglasses-empty p {
+  color: #777;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .sunglasses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .sunglasses-image {
+    height: 230px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+  .sunglasses-page {
+    padding: 30px 14px;
+  }
+
+  .sunglasses-heading h1 {
+    font-size: 26px;
+  }
+
+  .sunglasses-image {
+    height: 190px;
+  }
+
+  .sunglasses-card h3 {
+    font-size: 13px;
+  }
+
+}

@@ -1,0 +1,206 @@
+
+.category-page {
+  width: 100%;
+  min-height: 60vh;
+  padding: 45px 5%;
+  background: #fff;
+}
+
+.category-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.category-heading p {
+  color: #174b78;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.category-heading h1 {
+  color: #111;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.category-heading span {
+  color: #777;
+  font-size: 14px;
+}
+
+.category-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.category-product-card {
+  text-decoration: none;
+  color: #111;
+  text-align: center;
+  display: block;
+}
+
+.category-product-image {
+  width: 100%;
+  height: 280px;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+.category-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.category-product-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-product-card h3 {
+  font-size: 15px;
+  margin: 15px 0 7px;
+}
+
+.category-product-card p {
+  color: #174b78;
+  font-weight: 600;
+  margin: 0;
+}
+
+.category-empty {
+  text-align: center;
+  padding: 65px 15px;
+}
+
+.category-empty h2 {
+  color: #174b78;
+}
+
+.category-empty p {
+  color: #777;
+}
+
+@media (max-width: 900px) {
+  .category-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .category-product-image {
+    height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-page {
+    padding: 30px 14px;
+  }
+
+  .category-heading h1 {
+    font-size: 26px;
+  }
+
+  .category-product-image {
+    height: 190px;
+  }
+
+  .category-product-card h3 {
+    font-size: 13px;
+  }
+}
+.category-banner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.category-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .category-banner {
+    width: 100%;
+    margin-bottom: 22px;
+    border-radius: 5px;
+  }
+
+  .category-banner img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+.women-banner {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  margin: 25px 0;
+  border-radius: 8px;
+}
+
+.women-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.women-banner-content {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  color: #172b45;
+}
+
+.women-banner-content h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.women-banner-content p {
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+.women-banner-content a {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #172b45;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .women-banner {
+    height: 210px;
+    border-radius: 5px;
+  }
+
+  .women-banner-content h1 {
+    font-size: 21px;
+  }
+
+  .women-banner-content p {
+    font-size: 12px;
+  }
+
+  .women-banner-content a {
+    padding: 8px 15px;
+    font-size: 11px;
+  }
+}
+
