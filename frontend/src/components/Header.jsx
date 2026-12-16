@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./HeaderFooter.css";
+import { useCart } from "../context/CartContext";
+
+import { products as eyeglassesProducts } from "./NewArrivals";
+import { sunglassesProducts } from "../pages/sunglasses/SunglassesProducts";
+import { lensesProducts } from "../pages/lenses/LensesProducts";
 
 function SearchIcon() {
   return (
@@ -42,11 +47,61 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [eyeOpen, setEyeOpen] = useState(false);
   const [sunOpen, setSunOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { cartCount } = useCart();
 
   const closeMobileMenu = () => {
     setMenuOpen(false);
     setEyeOpen(false);
     setSunOpen(false);
+  };
+
+  const allSearchProducts = [
+    ...eyeglassesProducts.map((product) => ({
+      ...product,
+      productType: "Eyeglasses",
+      category: `${product.category} Eyeglasses`,
+      searchLink: `/product/${product.id}`,
+    })),
+
+    ...Object.entries(sunglassesProducts).flatMap(([category, items]) =>
+      items.map((product) => ({
+        ...product,
+        image: product.images?.[0],
+        productType: "Sunglasses",
+        category: `${category} Sunglasses`,
+        searchLink: `/sunglasses/product/${product.id}`,
+      }))
+    ),
+
+    ...lensesProducts.map((product) => ({
+      ...product,
+      productType: "Contact Lenses",
+      category: "Contact Lenses",
+      searchLink: `/lenses/product/${product.id}`,
+    })),
+  ];
+
+  const filteredProducts = searchQuery.trim()
+    ? allSearchProducts.filter((product) => {
+        const searchText = [
+          product.name,
+          product.category,
+          product.color,
+          product.productType,
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return searchText.includes(searchQuery.trim().toLowerCase());
+      })
+    : [];
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
   };
 
   return (
@@ -104,15 +159,35 @@ function Header() {
             </div>
           </div>
 
-          <Link to="/eyecare">EyeCare</Link>
-          <Link to="/contact-lenses">Contact Lenses</Link>
-          <Link to="/about">About Us</Link>
+          <div className="nav-dropdown eyecare-dropdown">
+            <Link to="/eyecare">EyeCare ▾</Link>
+
+            <div className="eyecare-preview">
+              <Link to="/eyecare" className="eyecare-preview-link">
+                <img
+                  src="/images/eyecare/solite-bottle.png"
+                  alt="Solite Eye Care Solution"
+                />
+                <span>SOLITE</span>
+                <small>Eye Care Solution</small>
+              </Link>
+            </div>
+          </div>
+
+          <Link to="/lenses">Contact Lenses</Link>
+          <Link to="/eyesight">Eyesight Checking</Link>
           <Link to="/contact">Contact Us</Link>
         </nav>
 
         {/* HEADER ICONS */}
         <div className="header-icons">
-          <button type="button" className="header-icon-btn" aria-label="Search">
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label="Search"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen(!searchOpen)}
+          >
             <SearchIcon />
           </button>
 
@@ -124,17 +199,102 @@ function Header() {
             <WishlistIcon />
           </Link>
 
-          <Link to="/cart" className="header-icon-btn cart-icon" aria-label="Shopping Cart">
+          <Link to="/cart" className="header-icon-btn cart-icon-link" aria-label="Cart">
             <CartIcon />
-            <span className="cart-count">0</span>
+            {cartCount > 0 && (
+              <span className="cart-count">{cartCount}</span>
+            )}
           </Link>
         </div>
+
+        {/* SEARCH PANEL */}
+        {searchOpen && (
+          <section className="header-search-panel">
+            <div className="header-search-box">
+              <SearchIcon />
+
+              <input
+                type="search"
+                placeholder="Search eyeglasses, sunglasses, lenses..."
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                autoFocus
+              />
+
+              <button
+                type="button"
+                className="search-close-btn"
+                onClick={closeSearch}
+                aria-label="Close Search"
+              >
+                ×
+              </button>
+            </div>
+
+            {searchQuery.trim() && (
+              <div className="header-search-results">
+                {filteredProducts.length > 0 ? (
+                  filteredProducts.slice(0, 8).map((product) => (
+                    <Link
+                      to={product.searchLink}
+                      className="header-search-result"
+                      key={`${product.productType}-${product.id}`}
+                      onClick={closeSearch}
+                    >
+                      <img src={product.image} alt={product.name} />
+                      <div>
+                        <h4>{product.name}</h4>
+                        <p>{product.category}</p>
+                        <span>
+                          Rs. {Number(product.price).toLocaleString("en-PK")}
+                        </span>
+                      </div>
+                    </Link>
+                  ))
+                ) : (
+                  <p className="search-no-results">
+                    No products found. Try another name.
+                  </p>
+                )}
+              </div>
+            )}
+          </section>
+        )}
       </header>
+
+      {/* MOBILE CATEGORY CIRCLES */}
+      <div className="mobile-category-circles">
+        <Link to="/men" onClick={closeMobileMenu}>
+          <img src="/images/men-category.jpeg" alt="Men" />
+          <span>Men</span>
+        </Link>
+
+        <Link to="/women" onClick={closeMobileMenu}>
+          <img src="/images/women-category.jpeg" alt="Women" />
+          <span>Women</span>
+        </Link>
+
+        <Link to="/kids" onClick={closeMobileMenu}>
+          <img src="/images/kids-category.jpeg" alt="Kids" />
+          <span>Kids</span>
+        </Link>
+
+        <Link to="/sunglasses" onClick={closeMobileMenu}>
+          <img src="/images/sunglasses-category.jpeg" alt="Sunglasses" />
+          <span>Sunglasses</span>
+        </Link>
+
+        <Link to="/lenses" onClick={closeMobileMenu}>
+          <img src="/images/lenses-category.jpeg" alt="Lenses" />
+          <span>Lenses</span>
+        </Link>
+      </div>
 
       {/* MOBILE MENU */}
       <nav className={`mobile-nav ${menuOpen ? "menu-open" : ""}`}>
-
         <Link to="/" onClick={closeMobileMenu}>Home</Link>
+
+        <Link to="/eyecare" onClick={closeMobileMenu}>EyeCare</Link>
 
         <button
           type="button"
@@ -172,39 +332,10 @@ function Header() {
           </div>
         )}
 
-        <Link to="/eyecare" onClick={closeMobileMenu}>EyeCare</Link>
-        <Link to="/contact-lenses" onClick={closeMobileMenu}>Contact Lenses</Link>
-        <Link to="/about" onClick={closeMobileMenu}>About Us</Link>
+        <Link to="/lenses" onClick={closeMobileMenu}>Contact Lenses</Link>
+        <Link to="/eyesight" onClick={closeMobileMenu}>Eyesight Checking</Link>
         <Link to="/contact" onClick={closeMobileMenu}>Contact Us</Link>
       </nav>
-
-      {/* MOBILE CATEGORY CIRCLES */}
-      <div className="mobile-category-circles">
-        <Link to="/men" onClick={closeMobileMenu}>
-          <img src="/images/men-category.jpeg" alt="Men" />
-          <span>Men</span>
-        </Link>
-
-        <Link to="/women" onClick={closeMobileMenu}>
-          <img src="/images/women-category.jpeg" alt="Women" />
-          <span>Women</span>
-        </Link>
-
-        <Link to="/kids" onClick={closeMobileMenu}>
-          <img src="/images/kids-category.jpeg" alt="Kids" />
-          <span>Kids</span>
-        </Link>
-
-        <Link to="/sunglasses" onClick={closeMobileMenu}>
-          <img src="/images/sunglasses-category.jpeg" alt="Sunglasses" />
-          <span>Sunglasses</span>
-        </Link>
-
-        <Link to="/contact-lenses" onClick={closeMobileMenu}>
-          <img src="/images/lenses-category.jpeg" alt="Lenses" />
-          <span>Lenses</span>
-        </Link>
-      </div>
 
       {/* WHATSAPP */}
       <a

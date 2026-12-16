@@ -202,3 +202,29 @@
     flex: 0 0 75%;
   }
 }
+.arrival-image-box {
+  position: relative;
+}
+
+.arrival-wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #071d49;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.arrival-wishlist-btn.active {
+  color: #e63946;
+}

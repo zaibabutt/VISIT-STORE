@@ -399,3 +399,251 @@
     min-height: 125px;
   }
 }
+
+/* SUNGLASSES - THE SUN EDIT BANNER */
+
+.sun-edit-section {
+  width: 100%;
+  max-width: 1500px;
+  margin: 55px auto;
+  padding: 0 25px;
+}
+
+.sun-edit-banner-link {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.sun-edit-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.sun-edit-banner-link:hover .sun-edit-banner {
+  transform: scale(1.015);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .sun-edit-section {
+    margin: 30px auto;
+    padding: 0 12px;
+  }
+
+  .sun-edit-banner-link {
+    border-radius: 6px;
+  }
+
+  .sun-edit-banner {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* =================================
+   SUNGLASSES HOME SECTION
+================================= */
+
+.sunglasses-home-section {
+  width: 100%;
+  margin: 55px auto;
+  padding: 0 25px;
+}
+
+.sunglasses-home-section .new-arrivals-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.sunglasses-home-section .new-arrivals-small-title {
+  color: #477da9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.sunglasses-home-section .new-arrivals-heading h2 {
+  color: #071d49;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.sunglasses-home-section .new-arrivals-subtitle {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.sunglasses-home-section .view-all-link {
+  color: #071d49;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #071d49;
+  padding-bottom: 4px;
+}
+
+.sunglasses-home-section .new-arrivals-slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.sunglasses-home-section .new-arrivals-slider {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 15px;
+}
+
+.sunglasses-home-section .new-arrivals-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.sunglasses-home-section .arrival-product-card {
+  flex: 0 0 calc(25% - 14px);
+  min-width: 0;
+  text-decoration: none;
+  color: #071d49;
+}
+
+.sunglasses-home-section .arrival-image-box {
+  width: 100%;
+  height: 260px;
+  background: #f3f8fc;
+  overflow: hidden;
+  position: relative;
+}
+
+.sunglasses-home-section .arrival-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.sunglasses-home-section .arrival-product-card:hover .arrival-product-image {
+  transform: scale(1.05);
+}
+
+.sunglasses-home-section .arrival-product-info {
+  padding: 12px 3px;
+}
+
+.sunglasses-home-section .arrival-category {
+  color: #777;
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.sunglasses-home-section .arrival-product-info h3 {
+  font-size: 15px;
+  color: #071d49;
+  margin: 0 0 7px;
+  font-weight: 600;
+}
+
+.sunglasses-home-section .arrival-price {
+  color: #071d49;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sunglasses-home-section .arrival-arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: white;
+  color: #071d49;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.sunglasses-home-section .arrival-prev {
+  left: -12px;
+}
+
+.sunglasses-home-section .arrival-next {
+  right: -12px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .sunglasses-home-section .arrival-product-card {
+    flex: 0 0 calc(33.33% - 12px);
+  }
+
+  .sunglasses-home-section .arrival-image-box {
+    height: 220px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .sunglasses-home-section {
+    margin: 35px auto;
+    padding: 0 12px;
+  }
+
+  .sunglasses-home-section .new-arrivals-heading h2 {
+    font-size: 22px;
+  }
+
+  .sunglasses-home-section .new-arrivals-subtitle {
+    font-size: 12px;
+  }
+
+  .sunglasses-home-section .arrival-product-card {
+    flex: 0 0 calc(50% - 9px);
+  }
+
+  .sunglasses-home-section .arrival-image-box {
+    height: 175px;
+  }
+
+
+
+  .sunglasses-home-section .arrival-product-info h3 {
+    font-size: 13px;
+  }
+
+  .sunglasses-home-section .view-all-link {
+    font-size: 12px;
+  }
+}
+
+.sun-glasses-home-section .new-arrivals-heading {
+  text-align: center;
+  justify-content: center;
+}
+
+.sunglasses-home-section .new-arrivals-heading {
+  text-align: center;
+  justify-content: center;
+}
+
+.sunglasses-home-section .new-arrivals-heading > div {
+  width: 100%;
+  text-align: center;
+}
+
+.sunglasses-home-section .new-arrivals-small-title,
+.sunglasses-home-section .new-arrivals-heading h2,
+.sunglasses-home-section .new-arrivals-subtitle {
+  text-align: center;
+}

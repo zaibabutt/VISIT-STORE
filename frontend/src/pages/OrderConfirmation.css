@@ -1,0 +1,125 @@
+
+.order-confirmation-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: #f7faff;
+}
+
+.order-confirmation-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 45px 35px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(7, 29, 73, 0.08);
+  text-align: center;
+}
+
+.order-success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e7f7ed;
+  color: #168344;
+  border-radius: 50%;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.confirmation-brand {
+  color: #397da8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.order-confirmation-card h1 {
+  color: #071d49;
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.confirmation-message {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.confirmation-order-id {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: #f1f7fc;
+  border: 1px dashed #397da8;
+  border-radius: 8px;
+}
+
+.confirmation-order-id span {
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.confirmation-order-id strong {
+  color: #071d49;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-note {
+  color: #777;
+  font-size: 13px;
+  margin: 22px 0;
+}
+
+.confirmation-track-btn {
+  display: block;
+  padding: 15px;
+  background: #071d49;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.confirmation-track-btn:hover {
+  background: #397da8;
+}
+
+.confirmation-home-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #071d49;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .order-confirmation-page {
+    padding: 35px 15px;
+  }
+
+  .order-confirmation-card {
+    padding: 32px 20px;
+  }
+
+  .order-confirmation-card h1 {
+    font-size: 26px;
+  }
+
+  .confirmation-order-id strong {
+    font-size: 17px;
+  }
+}

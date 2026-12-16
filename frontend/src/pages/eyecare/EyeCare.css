@@ -1,0 +1,273 @@
+
+.eyecare-page {
+  padding: 55px 5%;
+  background: #ffffff;
+}
+
+.eyecare-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.eyecare-product-image {
+  background: #f5faff;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.eyecare-product-image img {
+  width: 80%;
+  height: 400px;
+  object-fit: contain;
+}
+
+.eyecare-category {
+  color: #1684c7;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.eyecare-product-info h1 {
+  color: #071d49;
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.eyecare-price {
+  color: #071d49;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.eyecare-short-description {
+  color: #666;
+  line-height: 1.7;
+  margin: 18px 0;
+}
+
+.eyecare-details {
+  margin: 25px 0;
+  padding: 18px;
+  background: #f5faff;
+}
+
+.eyecare-details h3 {
+  color: #071d49;
+  margin-bottom: 12px;
+}
+
+.eyecare-details p {
+  color: #555;
+  margin: 9px 0;
+  font-size: 14px;
+}
+
+.eyecare-cart-button {
+  width: 100%;
+  padding: 15px;
+  background: #071d49;
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.eyecare-cart-button:hover {
+  background: #1684c7;
+}
+
+.eyecare-accordions {
+  margin-top: 25px;
+}
+
+.eyecare-accordions details {
+  border-top: 1px solid #ddd;
+  padding: 17px 5px;
+}
+
+.eyecare-accordions summary {
+  color: #071d49;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eyecare-accordions details p {
+  color: #666;
+  line-height: 1.7;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.eyecare-review-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eyecare-review-form input,
+.eyecare-review-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-family: inherit;
+}
+
+.eyecare-review-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.eyecare-stars button {
+  background: none;
+  border: none;
+  font-size: 25px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.eyecare-stars button.selected-star {
+  color: #f5b400;
+}
+
+.eyecare-submit-review {
+  padding: 12px;
+  background: #071d49;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.eyecare-single-review {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.eyecare-single-review p {
+  margin: 7px 0;
+}
+
+.eyecare-single-review p:first-of-type {
+  color: #e5a900;
+}
+
+.eyecare-back-button {
+  display: inline-block;
+  margin-top: 25px;
+  color: #1684c7;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .eyecare-page {
+    padding: 25px 15px;
+  }
+
+  .eyecare-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .eyecare-product-image {
+    min-height: 300px;
+  }
+
+  .eyecare-product-image img {
+    height: 280px;
+  }
+
+  .eyecare-product-info h1 {
+    font-size: 23px;
+  }
+}
+
+.shipping-returns-content {
+  padding: 12px 0;
+  line-height: 1.7;
+}
+
+.shipping-returns-content h4 {
+  color: #071d49;
+  margin: 12px 0 8px;
+}
+
+.shipping-returns-content p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.shipping-payment-methods {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 12px 0 18px;
+}
+
+.shipping-payment-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 105px;
+}
+
+.shipping-payment-item img {
+  width: 80px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.payment-available {
+  color: #16833c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.payment-coming-soon {
+  color: #b7791f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shipping-returns-content a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #071d49;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .shipping-payment-methods {
+    gap: 8px;
+  }
+
+  .shipping-payment-item {
+    min-width: 90px;
+    padding: 8px;
+  }
+
+  .shipping-payment-item img {
+    width: 68px;
+    height: 36px;
+  }
+}

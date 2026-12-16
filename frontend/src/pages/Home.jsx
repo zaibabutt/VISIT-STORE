@@ -1,13 +1,16 @@
 
-
 import { Link } from "react-router-dom";
 import "./Home.css";
 import NewArrivals from "../components/NewArrivals";
+import SunglassesHome from "../components/SunglassesHome.jsx";
+import LensesHome from "../components/LensesHome";
+
 function Home() {
   return (
     <main className="home-page">
-      
-      {/* EXISTING HERO BANNER - SAME DESIGN */}
+         
+
+      {/* EXISTING HERO BANNER */}
       <section className="hero-section">
         <div className="hero-content">
           <p className="hero-subtitle">
@@ -57,9 +60,8 @@ function Home() {
         </div>
       </section>
 
-      {/* DAILY WEAR - FOUR PICTURE CARDS */}
+      {/* DAILY WEAR */}
       <section className="daily-wear-section">
-
         <div className="daily-wear-heading">
           <h2>Daily Wear</h2>
           <p>
@@ -69,79 +71,67 @@ function Home() {
 
         <div className="daily-wear-grid">
 
-          <Link
-            to="/eyeglasses"
-            className="daily-wear-card"
-          >
-            <img
-              src="/images/business.jpeg"
-              alt="Business Casual Eyewear"
-            />
+          <Link to="/eyeglasses" className="daily-wear-card">
+            <img src="/images/business.jpeg" alt="Business Casual Eyewear" />
             <div className="daily-wear-card-content">
               <h3>Business Casual</h3>
-              <p>
-                Polished eyewear made for work and beyond.
-              </p>
-            
+              <p>Polished eyewear made for work and beyond.</p>
             </div>
           </Link>
 
-          <Link
-            to="/eyeglasses"
-            className="daily-wear-card"
-          >
-            <img
-              src="/images/daily.jpeg"
-              alt="Daily Essentials Eyewear"
-            />
+          <Link to="/eyeglasses" className="daily-wear-card">
+            <img src="/images/daily.jpeg" alt="Daily Essentials Eyewear" />
             <div className="daily-wear-card-content">
               <h3>Daily Essentials</h3>
-              <p>
-                Comfortable, effortless frames for every day.
-              </p>
-            
+              <p>Comfortable, effortless frames for every day.</p>
             </div>
           </Link>
 
-          <Link
-            to="/eyeglasses"
-            className="daily-wear-card"
-          >
-            <img
-              src="/images/statement.jpeg"
-              alt="Statement Eyewear"
-            />
+          <Link to="/eyeglasses" className="daily-wear-card">
+            <img src="/images/statement.jpeg" alt="Statement Eyewear" />
             <div className="daily-wear-card-content">
               <h3>Statement</h3>
-              <p>
-                Bold frames designed to express your style.
-              </p>
-             
+              <p>Bold frames designed to express your style.</p>
             </div>
           </Link>
 
-          <Link
-            to="/eyeglasses"
-            className="daily-wear-card"
-          >
-            <img
-              src="/images/weekend.jpeg"
-              alt="Weekend Wear Eyewear"
-            />
+          <Link to="/eyeglasses" className="daily-wear-card">
+            <img src="/images/weekend.jpeg" alt="Weekend Wear Eyewear" />
             <div className="daily-wear-card-content">
               <h3>Weekend Wear</h3>
-              <p>
-                Relaxed styles for your weekends.
-              </p>
-            
+              <p>Relaxed styles for your weekends.</p>
             </div>
           </Link>
 
         </div>
       </section>
+
+   
+     
+{/* NEW ARRIVALS */}
 <NewArrivals />
+
+{/* SUNGLASSES BANNER */}
+<section className="sun-edit-section">
+  <Link
+    to="/sunglasses"
+    className="sun-edit-banner-link"
+    aria-label="Shop Awan Eye Vision sunglasses"
+  >
+    <img
+      src="/images/sunglasses-banner.png"
+      alt="Awan Eye Vision Sunglasses Collection"
+      className="sun-edit-banner"
+    />
+  </Link>
+</section>
+
+{/* SUNGLASSES PRODUCTS */}
+<SunglassesHome />
+
+<LensesHome />
+
     </main>
-  
   );
 }
 

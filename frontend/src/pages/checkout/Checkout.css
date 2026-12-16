@@ -1,0 +1,261 @@
+
+
+.checkout-page {
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 0 20px 60px;
+  color: #071d49;
+}
+
+.checkout-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.checkout-heading h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.checkout-heading p {
+  color: #666;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.checkout-form-section,
+.checkout-summary {
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(7, 29, 73, 0.06);
+}
+
+.checkout-form-section h2,
+.checkout-summary h2 {
+  font-size: 21px;
+  margin: 0 0 22px;
+}
+
+.checkout-form-section label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.checkout-form-section input,
+.checkout-form-section textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dce5;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.checkout-form-section input:focus,
+.checkout-form-section textarea:focus {
+  border-color: #397da8;
+}
+
+.checkout-form-section textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.checkout-form-section h2:nth-of-type(2) {
+  margin-top: 32px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.payment-options button {
+  min-height: 95px;
+  padding: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 9px;
+  background: #fff;
+  color: #071d49;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  position: relative;
+}
+
+.payment-options button.selected {
+  border: 2px solid #397da8;
+  background: #f0f8fc;
+}
+
+.payment-options button img {
+  width: 75px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.payment-options button span {
+  font-weight: 600;
+}
+
+.payment-options button small {
+  color: #c07822;
+  font-size: 11px;
+}
+
+.cod-icon {
+  font-size: 19px;
+  font-weight: 800;
+  color: #397da8;
+}
+
+.easypaisa-details {
+  margin-top: 22px;
+  padding: 20px;
+  background: #f1f8fc;
+  border: 1px solid #d8eaf5;
+  border-radius: 9px;
+}
+
+.easypaisa-details h3 {
+  margin: 0 0 15px;
+}
+
+.easypaisa-details p {
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.payment-instruction {
+  color: #555;
+  font-size: 14px;
+  margin-top: 18px !important;
+}
+
+.uploaded-file {
+  color: #26733d;
+  font-size: 13px;
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 20px;
+}
+
+.checkout-product {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.checkout-product img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #f7f9fb;
+}
+
+.checkout-product h4 {
+  margin: 0 0 7px;
+}
+
+.checkout-product p {
+  margin: 0 0 6px;
+  color: #666;
+  font-size: 13px;
+}
+
+.checkout-product strong {
+  font-size: 14px;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  font-size: 18px;
+}
+
+.checkout-total strong {
+  color: #071d49;
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 15px;
+  background: #071d49;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.place-order-btn:hover {
+  background: #397da8;
+}
+
+.place-order-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.back-to-cart {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  color: #397da8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .checkout-page {
+    margin: 25px auto;
+    padding: 0 14px 40px;
+  }
+
+  .checkout-heading h1 {
+    font-size: 27px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .checkout-form-section,
+  .checkout-summary {
+    padding: 19px;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+
+  .payment-options {
+    gap: 10px;
+  }
+
+  .payment-options button {
+    min-height: 90px;
+    font-size: 13px;
+  }
+}

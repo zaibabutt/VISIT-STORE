@@ -3,9 +3,11 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { sunglassesProducts } from "./SunglassesProducts";
 import "./SunglassesDetails.css";
+import { useCart } from "../../context/CartContext";
 
 function SunglassesDetails() {
   const { id } = useParams();
+  const { addToCart } = useCart();
 
   const allProducts = [
     ...sunglassesProducts.men,
@@ -94,11 +96,22 @@ function SunglassesDetails() {
           </div>
 
           <button
-            className="sunglasses-add-to-cart"
-            type="button"
-          >
-            ADD TO CART
-          </button>
+  className="sunglasses-add-to-cart"
+  type="button"
+  onClick={() => {
+    addToCart({
+      ...product,
+      category: `Sunglasses-${category}`,
+      productType: "Sunglasses",
+      image: product.images?.[0],
+      price: Number(product.price) || 0,
+    });
+
+    alert(`${product.name} added to cart!`);
+  }}
+>
+  ADD TO CART
+</button>
 
           {/* ACCORDIONS */}
 
@@ -111,14 +124,75 @@ function SunglassesDetails() {
                 for everyday use.
               </p>
             </details>
-
-            <details>
+  <details>
               <summary>Shipping & Returns</summary>
-              <p>
-                Shipping and return information will be
-                updated soon.
-              </p>
+
+              <div className="shipping-returns-content">
+
+                <h4>Shipping Information</h4>
+
+                <p>We deliver across Pakistan.</p>
+                <p>Cash on Delivery: Available</p>
+
+                <h4>Payment Methods</h4>
+
+                <div className="shipping-payment-methods">
+
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/EASYPAISA.png"
+                      alt="Easypaisa"
+                    />
+                    <span className="payment-available">
+                      Available
+                    </span>
+                  </div>
+
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/JAZZCASH.png"
+                      alt="JazzCash"
+                    />
+                    <span className="payment-coming-soon">
+                      Coming Soon
+                    </span>
+                  </div>
+
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/VISA.png"
+                      alt="Visa"
+                    />
+                    <span className="payment-coming-soon">
+                      Coming Soon
+                    </span>
+                  </div>
+
+                </div>
+
+                <h4>Returns & Exchanges</h4>
+
+                <p>
+                  If you receive a damaged or incorrect product,
+                  please contact our customer support.
+                </p>
+
+                <p>
+                  For return or exchange assistance, contact us
+                  through WhatsApp.
+                </p>
+
+                <a
+                  href="https://wa.me/923190451497"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Contact Support
+                </a>
+
+              </div>
             </details>
+
 
             <details>
               <summary>Customer Reviews</summary>

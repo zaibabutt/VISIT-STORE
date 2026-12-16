@@ -239,3 +239,103 @@
 .review-stars {
   color: #e5a500 !important;
 }
+.shipping-returns-content {
+  padding: 12px 0;
+  line-height: 1.7;
+}
+
+.shipping-returns-content h4 {
+  color: #071d49;
+  margin: 12px 0 5px;
+}
+
+.shipping-returns-content p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.shipping-returns-content a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #071d49;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.shipping-returns-content {
+  padding: 12px 0;
+  line-height: 1.7;
+}
+
+.shipping-returns-content h4 {
+  color: #071d49;
+  margin: 12px 0 8px;
+}
+
+.shipping-returns-content p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.shipping-payment-methods {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 12px 0 18px;
+}
+
+.shipping-payment-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 105px;
+}
+
+.shipping-payment-item img {
+  width: 80px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.payment-available {
+  color: #16833c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.payment-coming-soon {
+  color: #b7791f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shipping-returns-content a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #071d49;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .shipping-payment-methods {
+    gap: 8px;
+  }
+
+  .shipping-payment-item {
+    min-width: 90px;
+    padding: 8px;
+  }
+
+  .shipping-payment-item img {
+    width: 68px;
+    height: 36px;
+  }
+}

@@ -1,6 +1,7 @@
 
 import { useRef } from "react";
 import "./NewArrivals.css";
+import { useWishlist } from "../context/WishlistContext";
 
  export const products = [
   // MEN
@@ -170,18 +171,7 @@ import "./NewArrivals.css";
       "/images/products/kids/crystal3.jpeg",
     ],
   },
-  {
-    id: 14,
-    name: "T PINK",
-    category: "Kids",
-    price: 1000,
-    image: "/images/products/kids/t pink1.jpeg",
-    images: [
-      "/images/products/kids/t pink1.jpeg",
-      "/images/products/kids/t pink2.jpeg",
-      "/images/products/kids/t pink3.jpeg",
-    ],
-  },
+
   {
     id: 15,
     name: "ROSE",
@@ -223,14 +213,25 @@ import "./NewArrivals.css";
     name: "KIDS PREMIUM",
     category: "Kids",
     price: 1000,
-    image: "/images/products/kids/kids6-1.jpeg",
+    image: "/images/products/kids/kids-1.jpeg",
     images: [
-      "/images/products/kids/kids6-1.jpeg",
-      "/images/products/kids/kids6-2.jpeg",
-      "/images/products/kids/kids6-3.jpeg",
+      "/images/products/kids/kids-1.jpeg",
+      "/images/products/kids/kids-2.jpeg",
+      "/images/products/kids/kids-3.jpeg",
     ],
   },
-
+   {
+    id: 14,
+    name: "T PINK",
+    category: "Kids",
+    price: 1000,
+    image: "/images/products/kids/t pink1.jpeg",
+    images: [
+      "/images/products/kids/t pink1.jpeg",
+      "/images/products/kids/t pink2.jpeg",
+      "/images/products/kids/t pink3.jpeg",
+    ],
+  },
 
 ];
 
@@ -245,6 +246,26 @@ function NewArrivals() {
       });
     }
   };
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+
+const toggleWishlist = (event, product) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const productCategory = `Eyeglasses-${product.category}`;
+
+  if (isInWishlist(product.id, productCategory)) {
+    removeFromWishlist(product.id, productCategory);
+  } else {
+    addToWishlist({
+      ...product,
+      category: productCategory,
+      productType: "Eyeglasses",
+      image: product.image,
+      price: Number(product.price) || 0,
+    });
+  }
+};
 
   return (
     <section className="new-arrivals-section">
@@ -278,15 +299,32 @@ function NewArrivals() {
               className="arrival-product-card"
               key={product.id}
             >
-              <div className="arrival-image-box">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="arrival-product-image"
-                />
-                <span className="arrival-new-label">NEW</span>
-              </div>
+             
+             <div className="arrival-image-box">
+  <img
+    src={product.image}
+    alt={product.name}
+    className="arrival-product-image"
+  />
 
+  <span className="arrival-new-label">NEW</span>
+
+  <button
+    type="button"
+    className={`arrival-wishlist-btn ${
+      isInWishlist(product.id, `Eyeglasses-${product.category}`)
+        ? "active"
+        : ""
+    }`}
+    onClick={(event) => toggleWishlist(event, product)}
+    aria-label="Add to Wishlist"
+  >
+    {isInWishlist(product.id, `Eyeglasses-${product.category}`)
+      ? "♥"
+      : "♡"}
+  </button>
+</div>
+              
               <div className="arrival-product-info">
                 <p className="arrival-category">{product.category}</p>
                 <h3>{product.name}</h3>

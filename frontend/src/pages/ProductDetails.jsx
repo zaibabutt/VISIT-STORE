@@ -2,10 +2,12 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { products } from "../components/NewArrivals";
+import { useCart } from "../context/CartContext";
 import "./ProductDetails.css";
 
 function ProductDetails() {
   const { id } = useParams();
+  const { addToCart } = useCart();
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -22,6 +24,18 @@ function ProductDetails() {
   }
 
   const productImages = product.images || [product.image];
+
+  const handleAddToCart = () => {
+    addToCart({
+      ...product,
+      category: `Eyeglasses-${product.category || "General"}`,
+      productType: "Eyeglasses",
+      image: product.image || productImages[0],
+      price: Number(product.price) || 0,
+    });
+
+    alert(`${product.name} added to cart!`);
+  };
 
   return (
     <section className="product-details-page">
@@ -71,7 +85,11 @@ function ProductDetails() {
             <p>Product Type: Eyeglasses</p>
           </div>
 
-          <button className="add-to-cart-button">
+          <button
+            className="add-to-cart-button"
+            type="button"
+            onClick={handleAddToCart}
+          >
             ADD TO CART
           </button>
 
@@ -85,88 +103,150 @@ function ProductDetails() {
               </p>
             </details>
 
-            <details>
-              <summary>Shipping & Returns</summary>
-              <p>
-                Shipping and return information will be updated soon.
-              </p>
-            </details>
+           
+<details>
+  <summary>Shipping & Returns</summary>
 
-              
-             <details>
-  <summary>Customer Reviews</summary>
+  <div className="shipping-returns-content">
 
-  <div className="sunglasses-review-form">
-    <h3>Write a Review</h3>
-    <p>Your Rating</p>
+    <h4>Shipping Information</h4>
+    <p>We deliver across Pakistan.</p>
+    <p>Cash on Delivery: Available</p>
 
-    <div className="sunglasses-star-rating">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <button
-          type="button"
-          key={star}
-          onClick={() => setRating(star)}
-          className={star <= rating ? "selected-star" : ""}
-        >
-          ★
-        </button>
-      ))}
+    <h4>Payment Methods</h4>
+
+    <div className="shipping-payment-methods">
+
+      <div className="shipping-payment-item">
+        <img
+          src="/images/payments/EASYPAISA.png"
+          alt="Easypaisa"
+        />
+        <span className="payment-available">
+          Available
+        </span>
+      </div>
+
+      <div className="shipping-payment-item">
+        <img
+          src="/images/payments/JAZZCASH.png"
+          alt="JazzCash"
+        />
+        <span className="payment-coming-soon">
+          Coming Soon
+        </span>
+      </div>
+
+      <div className="shipping-payment-item">
+        <img
+          src="/images/payments/VISA.png"
+          alt="Visa"
+        />
+        <span className="payment-coming-soon">
+          Coming Soon
+        </span>
+      </div>
+
     </div>
 
-    <input
-      type="text"
-      placeholder="Your Name"
-      value={reviewName}
-      onChange={(e) => setReviewName(e.target.value)}
-    />
+    <h4>Returns & Exchanges</h4>
 
-    <textarea
-      placeholder="Write your experience..."
-      value={reviewText}
-      onChange={(e) => setReviewText(e.target.value)}
-    />
+    <p>
+      If you receive a damaged or incorrect product,
+      please contact our customer support.
+    </p>
 
-    <button
-      type="button"
-      onClick={() => {
-        if (!rating || !reviewName.trim() || !reviewText.trim()) {
-          alert("Please add your name, rating and review.");
-          return;
-        }
+    <p>
+      For return or exchange assistance, contact us
+      through WhatsApp.
+    </p>
 
-        setReviews([
-          ...reviews,
-          {
-            name: reviewName,
-            rating,
-            text: reviewText,
-          },
-        ]);
-
-        setRating(0);
-        setReviewName("");
-        setReviewText("");
-      }}
+    <a
+      href="https://wa.me/923190451497"
+      target="_blank"
+      rel="noreferrer"
     >
-      Submit Review
-    </button>
-  </div>
+      Contact Support
+    </a>
 
-  <div className="sunglasses-submitted-reviews">
-    {reviews.map((review, index) => (
-      <div key={index} className="sunglasses-single-review">
-        <h4>{review.name}</h4>
-
-        <p>
-          {"★".repeat(review.rating)}
-          {"☆".repeat(5 - review.rating)}
-        </p>
-
-        <p>{review.text}</p>
-      </div>
-    ))}
   </div>
 </details>
+
+
+            <details>
+              <summary>Customer Reviews</summary>
+
+              <div className="sunglasses-review-form">
+                <h3>Write a Review</h3>
+                <p>Your Rating</p>
+
+                <div className="sunglasses-star-rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      type="button"
+                      key={star}
+                      onClick={() => setRating(star)}
+                      className={star <= rating ? "selected-star" : ""}
+                    >
+                      ★
+                    </button>
+                  ))}
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  value={reviewName}
+                  onChange={(e) => setReviewName(e.target.value)}
+                />
+
+                <textarea
+                  placeholder="Write your experience..."
+                  value={reviewText}
+                  onChange={(e) => setReviewText(e.target.value)}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!rating || !reviewName.trim() || !reviewText.trim()) {
+                      alert("Please add your name, rating and review.");
+                      return;
+                    }
+
+                    setReviews([
+                      ...reviews,
+                      {
+                        name: reviewName,
+                        rating,
+                        text: reviewText,
+                      },
+                    ]);
+
+                    setRating(0);
+                    setReviewName("");
+                    setReviewText("");
+                  }}
+                >
+                  Submit Review
+                </button>
+              </div>
+
+              <div className="sunglasses-submitted-reviews">
+                {reviews.map((review, index) => (
+                  <div key={index} className="sunglasses-single-review">
+                    <h4>{review.name}</h4>
+
+                    <p>
+                      {"★".repeat(review.rating)}
+                      {"☆".repeat(5 - review.rating)}
+                    </p>
+
+                    <p>{review.text}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
 
           </div>
 

@@ -1,0 +1,112 @@
+.contact-page {
+  background: #fff;
+  min-height: 70vh;
+}
+
+.contact-banner {
+  min-height: 300px;
+  background: linear-gradient(120deg, #071d49, #397da8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 30px 20px;
+}
+
+.contact-banner h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.contact-banner p {
+  font-size: 16px;
+}
+
+.contact-content {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.contact-content h2 {
+  color: #071d49;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.contact-content p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.contact-content a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 25px;
+  background: #071d49;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.contact-content a:hover {
+  background: #397da8;
+}
+
+@media (max-width: 600px) {
+  .contact-banner {
+    min-height: 230px;
+  }
+
+  .contact-banner h1 {
+    font-size: 30px;
+  }
+
+  .contact-content {
+    padding: 40px 18px;
+  }
+
+  .contact-content h2 {
+    font-size: 25px;
+  }
+}
+/* GOOGLE MAP */
+
+.contact-map {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 25px 70px;
+  text-align: center;
+}
+
+.contact-map h2 {
+  color: #071d49;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(7, 29, 73, 0.12);
+}
+
+@media (max-width: 600px) {
+  .contact-map {
+    padding: 15px 18px 45px;
+  }
+
+  .contact-map h2 {
+    font-size: 23px;
+  }
+
+  .contact-map iframe {
+    height: 280px;
+  }
+}

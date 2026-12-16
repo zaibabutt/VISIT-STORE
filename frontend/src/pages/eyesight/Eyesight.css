@@ -1,0 +1,112 @@
+
+.eyesight-page {
+  background: #fff;
+}
+
+.eyesight-banner {
+  min-height: 340px;
+  background: linear-gradient(120deg, #071d49, #397da8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
+}
+
+.eyesight-banner p {
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.eyesight-banner h1 {
+  font-size: 42px;
+  margin: 18px 0;
+}
+
+.eyesight-banner span {
+  font-size: 16px;
+}
+
+.eyesight-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.eyesight-small-title {
+  color: #397da8;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.eyesight-info h2,
+.eyesight-booking h2 {
+  color: #071d49;
+  font-size: 28px;
+}
+
+.eyesight-info > p:last-child,
+.eyesight-booking > p {
+  color: #777;
+  line-height: 1.8;
+}
+
+.eyesight-booking {
+  background: #f4f8fc;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.eyesight-booking form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.eyesight-booking input {
+  padding: 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+.eyesight-booking button {
+  padding: 15px;
+  background: #071d49;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.eyesight-booking button:hover {
+  background: #397da8;
+}
+
+@media (max-width: 700px) {
+  .eyesight-banner {
+    min-height: 250px;
+  }
+
+  .eyesight-banner h1 {
+    font-size: 30px;
+  }
+
+  .eyesight-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 18px;
+  }
+
+  .eyesight-info h2,
+  .eyesight-booking h2 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,192 @@
+
+/* CONTACT LENSES - HOME PAGE */
+
+.home-lenses-section {
+  padding: 65px 5%;
+  background: #ffffff;
+}
+
+.home-lenses-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.home-lenses-heading > p {
+  color: #398acb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.home-lenses-heading h2 {
+  color: #071d49;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.home-lenses-heading span {
+  color: #666;
+  font-size: 14px;
+}
+
+.home-lenses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.home-lens-card {
+  display: block;
+  text-decoration: none;
+  color: #071d49;
+  background: #f7faff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.home-lens-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(7, 29, 73, 0.12);
+}
+
+.home-lens-image {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #eef5fb;
+}
+
+.home-lens-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.4s ease;
+}
+
+.home-lens-card:hover .home-lens-image img {
+  transform: scale(1.04);
+}
+
+.home-lens-info {
+  text-align: center;
+  padding: 18px 10px 22px;
+}
+
+.home-lens-info h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.home-lens-info p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.home-lens-info span {
+  color: #287bbd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.home-lenses-button {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.home-lenses-button a {
+  display: inline-block;
+  background: #071d49;
+  color: white;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.home-lenses-button a:hover {
+  background: #287bbd;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .home-lenses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-lens-image {
+    height: 240px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .home-lenses-section {
+    padding: 45px 15px;
+  }
+
+  .home-lenses-heading h2 {
+    font-size: 25px;
+  }
+
+  .home-lenses-grid {
+    gap: 12px;
+  }
+
+  .home-lens-image {
+    height: 175px;
+  }
+
+  .home-lens-info {
+    padding: 13px 6px 16px;
+  }
+
+  .home-lens-info h3 {
+    font-size: 13px;
+  }
+
+  .home-lens-info p {
+    font-size: 12px;
+  }
+
+  .home-lens-info span {
+    font-size: 10px;
+  }
+}
+
+.arrival-image-box {
+  position: relative;
+}
+
+.arrival-wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #071d49;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.arrival-wishlist-btn.active {
+  color: #e63946;
+}
+
