@@ -56,6 +56,7 @@ function Footer() {
               Rawalpindi, Pakistan
             </p>
             <a href="tel:+923190451497">+92 319 0451497</a>
+          
           </div>
 
           <div className="footer-column">
@@ -87,15 +88,25 @@ function Footer() {
               <img src="/images/payments/JAZZCASH.png" alt="JazzCash" />
               <img src="/images/payments/VISA.png" alt="Visa" />
             </div>
-
+  
             <h4>Customer Support</h4>
-            <a
-              href="https://wa.me/923190451497"
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp Support
-            </a>
+
+<a
+  href="https://wa.me/923190451497"
+  target="_blank"
+  rel="noreferrer"
+>
+  WhatsApp 1: +92 319 0451497
+</a>
+
+<a
+  href="https://wa.me/923139612980"
+  target="_blank"
+  rel="noreferrer"
+>
+  WhatsApp 2: +92 313 9612980
+</a>
+
           </div>
 
         </div>
