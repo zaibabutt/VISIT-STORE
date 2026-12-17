@@ -2,12 +2,78 @@
 import { useState } from "react";
 import "./Account.css";
 
+const API_URL = "http://localhost:5000/api/auth";
+
 function Account() {
   const [isLogin, setIsLogin] = useState(true);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const [loggedInUser, setLoggedInUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user")) || null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    alert("Account functionality will be connected soon!");
+
+    setMessage("");
+    setIsLoading(true);
+
+    try {
+      const endpoint = isLogin ? "login" : "register";
+
+      const body = isLogin
+        ? { email, password }
+        : { fullName, email, password };
+
+      const response = await fetch(`${API_URL}/${endpoint}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+
+      if (isLogin) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        setLoggedInUser(data.user);
+        setMessage("Login successful!");
+        setPassword("");
+      } else {
+        setMessage("Account created successfully! Please login.");
+
+        setIsLogin(true);
+        setFullName("");
+        setPassword("");
+      }
+    } catch (error) {
+      setMessage(error.message || "Unable to connect to server.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setLoggedInUser(null);
+    setMessage("You have logged out successfully.");
   };
 
   return (
@@ -24,89 +90,153 @@ function Account() {
         </div>
 
         <div className="account-form-section">
-          <div className="account-tabs">
-            <button
-              className={isLogin ? "active" : ""}
-              onClick={() => setIsLogin(true)}
-              type="button"
-            >
-              Login
-            </button>
 
-            <button
-              className={!isLogin ? "active" : ""}
-              onClick={() => setIsLogin(false)}
-              type="button"
-            >
-              Create Account
-            </button>
-          </div>
+          {loggedInUser ? (
+            <>
+              <h2>Welcome, {loggedInUser.fullName}!</h2>
 
-          <h2>{isLogin ? "Welcome Back!" : "Create Your Account"}</h2>
+              <p className="account-subtitle">
+                You are successfully logged in.
+              </p>
 
-          <p className="account-subtitle">
-            {isLogin
-              ? "Please enter your details to login."
-              : "Fill in your details to get started."}
-          </p>
+              <p>Email: {loggedInUser.email}</p>
 
-          <form onSubmit={handleSubmit}>
-            {!isLogin && (
-              <div className="account-input-group">
-                <label>Full Name</label>
-                <input
-                  type="text"
-                  placeholder="Enter your full name"
-                  required
-                />
-              </div>
-            )}
-
-            <div className="account-input-group">
-              <label>Email Address</label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                required
-              />
-            </div>
-
-            <div className="account-input-group">
-              <label>Password</label>
-              <input
-                type="password"
-                placeholder="Enter your password"
-                required
-              />
-            </div>
-
-            {isLogin && (
-              <div className="account-forgot">
+              <button
+                type="button"
+                className="account-submit-btn"
+                onClick={handleLogout}
+              >
+                LOGOUT
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="account-tabs">
                 <button
+                  className={isLogin ? "active" : ""}
+                  onClick={() => {
+                    setIsLogin(true);
+                    setMessage("");
+                  }}
                   type="button"
-                  onClick={() =>
-                    alert("Password recovery will be available soon.")
-                  }
                 >
-                  Forgot Password?
+                  Login
+                </button>
+
+                <button
+                  className={!isLogin ? "active" : ""}
+                  onClick={() => {
+                    setIsLogin(false);
+                    setMessage("");
+                  }}
+                  type="button"
+                >
+                  Create Account
                 </button>
               </div>
-            )}
 
-            <button type="submit" className="account-submit-btn">
-              {isLogin ? "LOGIN" : "CREATE ACCOUNT"}
-            </button>
-          </form>
+              <h2>{isLogin ? "Welcome Back!" : "Create Your Account"}</h2>
 
-          <p className="account-switch">
-            {isLogin ? "Don't have an account?" : "Already have an account?"}
-            <button
-              type="button"
-              onClick={() => setIsLogin(!isLogin)}
+              <p className="account-subtitle">
+                {isLogin
+                  ? "Please enter your details to login."
+                  : "Fill in your details to get started."}
+              </p>
+
+              <form onSubmit={handleSubmit}>
+                {!isLogin && (
+                  <div className="account-input-group">
+                    <label>Full Name</label>
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      required
+                    />
+                  </div>
+                )}
+
+                <div className="account-input-group">
+                  <label>Email Address</label>
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="account-input-group">
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    minLength={8}
+                    required
+                  />
+                </div>
+
+                {isLogin && (
+                  <div className="account-forgot">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMessage("Password recovery will be available soon.")
+                      }
+                    >
+                      Forgot Password?
+                    </button>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="account-submit-btn"
+                  disabled={isLoading}
+                >
+                  {isLoading
+                    ? "PLEASE WAIT..."
+                    : isLogin
+                    ? "LOGIN"
+                    : "CREATE ACCOUNT"}
+                </button>
+              </form>
+
+              <p className="account-switch">
+                {isLogin
+                  ? "Don't have an account?"
+                  : "Already have an account?"}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsLogin(!isLogin);
+                    setMessage("");
+                  }}
+                >
+                  {isLogin ? " Sign Up" : " Login"}
+                </button>
+              </p>
+            </>
+          )}
+
+          {message && (
+            <p
+              style={{
+                color: message.toLowerCase().includes("successful")
+                  ? "green"
+                  : "#d93025",
+                marginTop: "15px",
+                textAlign: "center",
+              }}
             >
-              {isLogin ? " Sign Up" : " Login"}
-            </button>
-          </p>
+              {message}
+            </p>
+          )}
         </div>
       </div>
     </div>
