@@ -5,8 +5,20 @@ require("dotenv").config();
 
 const app = express();
 
+const connectDB = require("./config/db");
+connectDB();
+
+const productRoutes = require("./routes/productRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 app.use(cors());
 app.use(express.json());
+
+// Product Routes
+app.use("/api/products", productRoutes);
+
+// Authentication Routes
+app.use("/api/auth", authRoutes);
 
 // Test Route
 app.get("/", (req, res) => {
