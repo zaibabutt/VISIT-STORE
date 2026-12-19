@@ -9,6 +9,7 @@ function Account() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -22,7 +23,6 @@ function Account() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setMessage("");
     setIsLoading(true);
 
@@ -56,11 +56,12 @@ function Account() {
         setPassword("");
       } else {
         setMessage("Account created successfully! Please login.");
-
         setIsLogin(true);
         setFullName("");
         setPassword("");
       }
+
+      setShowPassword(false);
     } catch (error) {
       setMessage(error.message || "Unable to connect to server.");
     } finally {
@@ -90,7 +91,6 @@ function Account() {
         </div>
 
         <div className="account-form-section">
-
           {loggedInUser ? (
             <>
               <h2>Welcome, {loggedInUser.fullName}!</h2>
@@ -117,6 +117,7 @@ function Account() {
                   onClick={() => {
                     setIsLogin(true);
                     setMessage("");
+                    setShowPassword(false);
                   }}
                   type="button"
                 >
@@ -128,6 +129,7 @@ function Account() {
                   onClick={() => {
                     setIsLogin(false);
                     setMessage("");
+                    setShowPassword(false);
                   }}
                   type="button"
                 >
@@ -169,23 +171,44 @@ function Account() {
                 </div>
 
                 <div className="account-input-group">
-                  <label>Password</label>
-                  <input
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    minLength={8}
-                    required
-                  />
-                </div>
+               
+<label>Password</label>
+
+<div className="account-password-wrapper">
+  <input
+    type={showPassword ? "text" : "password"}
+    placeholder="Enter your password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    minLength={8}
+    required
+  />
+
+  <button
+    type="button"
+    className="password-toggle-btn"
+    onClick={() => setShowPassword((previous) => !previous)}
+    aria-label={showPassword ? "Hide password" : "Show password"}
+    style={{
+      display: "block",
+      visibility: "visible",
+      opacity: 1,
+    }}
+  >
+    {showPassword ? "🙈" : "👁️"}
+  </button>
+</div>
+</div>
+
 
                 {isLogin && (
                   <div className="account-forgot">
                     <button
                       type="button"
                       onClick={() =>
-                        setMessage("Password recovery will be available soon.")
+                        setMessage(
+                          "Password recovery will be available soon."
+                        )
                       }
                     >
                       Forgot Password?
@@ -216,6 +239,7 @@ function Account() {
                   onClick={() => {
                     setIsLogin(!isLogin);
                     setMessage("");
+                    setShowPassword(false);
                   }}
                 >
                   {isLogin ? " Sign Up" : " Login"}
