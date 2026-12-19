@@ -171,35 +171,60 @@ function Account() {
                 </div>
 
                 <div className="account-input-group">
-               
-<label>Password</label>
+                  <label>Password</label>
 
-<div className="account-password-wrapper">
-  <input
-    type={showPassword ? "text" : "password"}
-    placeholder="Enter your password"
-    value={password}
-    onChange={(e) => setPassword(e.target.value)}
-    minLength={8}
-    required
-  />
+                  <div className="account-password-wrapper">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      minLength={8}
+                      required
+                    />
 
-  <button
-    type="button"
-    className="password-toggle-btn"
-    onClick={() => setShowPassword((previous) => !previous)}
-    aria-label={showPassword ? "Hide password" : "Show password"}
-    style={{
-      display: "block",
-      visibility: "visible",
-      opacity: 1,
-    }}
-  >
-    {showPassword ? "🙈" : "👁️"}
-  </button>
-</div>
-</div>
-
+                    <button
+                      type="button"
+                      className="password-toggle-btn"
+                      onClick={() =>
+                        setShowPassword((previous) => !previous)
+                      }
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                    >
+                      {showPassword ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 3l18 18" />
+                          <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                          <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.2-2.3 3.3" />
+                          <path d="M6.6 6.6C4.2 8 2.8 10.4 2.5 12c.5 1.3 2 3.4 4.5 5a10 10 0 0 0 5 1.5c1.1 0 2.1-.2 3-.5" />
+                        </svg>
+                      ) : (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+                </div>
 
                 {isLogin && (
                   <div className="account-forgot">
