@@ -10,16 +10,33 @@ const connectDB = require("./config/db");
 const productRoutes = require("./routes/productRoutes");
 const authRoutes = require("./routes/authRoutes");
 
-app.use(cors());
+// CORS Configuration
+const allowedOrigins = [
+  "https://visit-store-2y3o.vercel.app",
+  "https://visit-store-2y3o-git-main-zaibabutt175-pixel.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json());
 
 // Database Connection
 connectDB();
 
-// Product Routes
+// Routes
 app.use("/api/products", productRoutes);
-
-// Authentication Routes
 app.use("/api/auth", authRoutes);
 
 // Test Route
