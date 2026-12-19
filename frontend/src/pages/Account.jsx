@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./Account.css";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://visit-store-xzfr.vercel.app/api/auth";
 
 function Account() {
   const [isLogin, setIsLogin] = useState(true);

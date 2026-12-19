@@ -13,3 +13,7 @@ frontend/.env
 # Build files
 dist/
 frontend/dist/
+
+# Backend uploads
+backend/uploads/
+uploads/
