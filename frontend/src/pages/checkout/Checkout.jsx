@@ -4,11 +4,14 @@ import { Link } from "react-router-dom";
 import "./Checkout.css";
 import { useCart } from "../../context/CartContext";
 
+const API_URL = "https://visit-store-xzfr.vercel.app/api/orders";
+
 function Checkout() {
-  const { cartItems } = useCart();
+  const { cartItems, clearCart } = useCart();
 
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const [screenshot, setScreenshot] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -26,11 +29,12 @@ function Checkout() {
   };
 
   const total = cartItems.reduce(
-    (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
+    (sum, item) =>
+      sum + Number(item.price || 0) * Number(item.quantity || 1),
     0
   );
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!cartItems || cartItems.length === 0) {
@@ -38,12 +42,50 @@ function Checkout() {
       return;
     }
 
-    if (paymentMethod === "EasyPaisa" && !screenshot) {
-      alert("Please upload your EasyPaisa payment screenshot.");
+    if (paymentMethod === "EasyPaisa") {
+      alert(
+        "EasyPaisa screenshot upload will be available after Cloudinary setup. Please select Cash on Delivery for now."
+      );
       return;
     }
 
-    alert("Checkout form is ready. Order submission will be connected next.");
+    try {
+      setLoading(true);
+
+      const orderData = {
+        customer,
+        paymentMethod: "COD",
+        items: cartItems.map((item) => ({
+          id: item.id,
+          quantity: Number(item.quantity || 1),
+        })),
+      };
+
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to place order.");
+      }
+
+      alert(
+        `Order placed successfully!\nYour Order Number: ${data.order.orderNumber}`
+      );
+
+      clearCart();
+    } catch (error) {
+      console.error("Order submission error:", error);
+      alert(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -138,24 +180,9 @@ function Checkout() {
               <p>Account Number: 0319 0451497</p>
 
               <p className="payment-instruction">
-                Transfer the payment and upload your transaction screenshot.
+                EasyPaisa screenshot submission will be enabled after
+                Cloudinary setup.
               </p>
-
-              <label>Upload Payment Screenshot</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(event) =>
-                  setScreenshot(event.target.files?.[0] || null)
-                }
-                required
-              />
-
-              {screenshot && (
-                <p className="uploaded-file">
-                  Selected: {screenshot.name}
-                </p>
-              )}
             </div>
           )}
         </section>
@@ -198,9 +225,14 @@ function Checkout() {
           <button
             type="submit"
             className="place-order-btn"
-            disabled={!cartItems || cartItems.length === 0}
+            disabled={
+              !cartItems ||
+              cartItems.length === 0 ||
+              loading ||
+              paymentMethod === "EasyPaisa"
+            }
           >
-            Place Order
+            {loading ? "Placing Order..." : "Place Order"}
           </button>
 
           <Link to="/cart" className="back-to-cart">

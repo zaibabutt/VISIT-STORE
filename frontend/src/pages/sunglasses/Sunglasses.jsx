@@ -1,37 +1,27 @@
 
 import { Link } from "react-router-dom";
-import { sunglassesProducts } from "./SunglassesProducts";
+import { useProducts } from "../../context/ProductContext";
 import { useWishlist } from "../../context/WishlistContext";
 import "./Sunglasses.css";
 
 function Sunglasses({ category = "All" }) {
+  const { products: allProducts, loading, error } = useProducts();
+
   const {
     addToWishlist,
     removeFromWishlist,
     isInWishlist,
   } = useWishlist();
 
-  const allProducts = [
-    ...sunglassesProducts.men,
-    ...sunglassesProducts.women,
-    ...sunglassesProducts.kids,
-  ];
-
-  const products =
-    category === "All"
-      ? allProducts
-      : sunglassesProducts[category.toLowerCase()] || [];
+  const products = allProducts.filter(
+    (product) =>
+      product.productType === "Sunglasses" &&
+      (category === "All" ||
+        product.category?.toLowerCase() === category.toLowerCase())
+  );
 
   const getProductCategory = (product) => {
-    if (sunglassesProducts.men.some((item) => item.id === product.id)) {
-      return "Sunglasses-Men";
-    }
-
-    if (sunglassesProducts.women.some((item) => item.id === product.id)) {
-      return "Sunglasses-Women";
-    }
-
-    return "Sunglasses-Kids";
+    return `Sunglasses-${product.category || "General"}`;
   };
 
   const toggleWishlist = (event, product) => {
@@ -46,8 +36,9 @@ function Sunglasses({ category = "All" }) {
       addToWishlist({
         ...product,
         category: productCategory,
+        displayCategory: product.category,
         productType: "Sunglasses",
-        image: product.images[0],
+        image: product.image || product.images?.[0],
         price: Number(product.price) || 0,
       });
     }
@@ -65,30 +56,35 @@ function Sunglasses({ category = "All" }) {
         <span>Explore Our Collection</span>
       </div>
 
-      {products.length > 0 ? (
+      {loading ? (
+        <p>Loading products...</p>
+      ) : error ? (
+        <p>Products load nahi ho sake. Please refresh karein.</p>
+      ) : products.length > 0 ? (
         <div className="sunglasses-grid">
           {products.map((product) => {
             const productCategory = getProductCategory(product);
             const saved = isInWishlist(product.id, productCategory);
 
             return (
-              <div
-                className="sunglasses-card"
-                key={product.id}
-              >
+              <div className="sunglasses-card" key={product.id}>
                 <div className="sunglasses-image">
                   <Link to={`/sunglasses/product/${product.id}`}>
                     <img
-                      src={product.images[0]}
+                      src={product.image || product.images?.[0]}
                       alt={product.name}
                     />
                   </Link>
 
                   <button
                     type="button"
-                    className={`sunglasses-wishlist-btn ${saved ? "active" : ""}`}
+                    className={`sunglasses-wishlist-btn ${
+                      saved ? "active" : ""
+                    }`}
                     onClick={(event) => toggleWishlist(event, product)}
-                    aria-label="Add to Wishlist"
+                    aria-label={
+                      saved ? "Remove from Wishlist" : "Add to Wishlist"
+                    }
                   >
                     {saved ? "♥" : "♡"}
                   </button>

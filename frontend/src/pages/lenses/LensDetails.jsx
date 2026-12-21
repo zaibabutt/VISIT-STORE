@@ -1,16 +1,19 @@
 
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { lensesProducts } from "./LensesProducts";
 import "./LensDetails.css";
 import { useCart } from "../../context/CartContext";
+import { useProducts } from "../../context/ProductContext";
 
 function LensDetails() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const { products, loading, error } = useProducts();
 
-  const product = lensesProducts.find(
-    (item) => item.id === Number(id)
+  const product = products.find(
+    (item) =>
+      item.id === id &&
+      item.productType === "Contact Lenses"
   );
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -19,9 +22,22 @@ function LensDetails() {
   const [reviewText, setReviewText] = useState("");
   const [reviews, setReviews] = useState([]);
 
+  if (loading) {
+    return <h2>Loading product...</h2>;
+  }
+
+  if (error) {
+    return <h2>Products load nahi ho sake. Please refresh karein.</h2>;
+  }
+
   if (!product) {
     return <h2>Lens not found</h2>;
   }
+
+  const productImages =
+    product.images?.length > 0
+      ? product.images
+      : [product.image];
 
   const addReview = () => {
     if (!rating || !reviewName.trim() || !reviewText.trim()) {
@@ -51,7 +67,7 @@ function LensDetails() {
         <div className="lens-gallery">
 
           <div className="lens-thumbnails">
-            {product.images.map((image, index) => (
+            {productImages.map((image, index) => (
               <img
                 key={index}
                 src={image}
@@ -64,7 +80,7 @@ function LensDetails() {
 
           <div className="lens-main-image">
             <img
-              src={product.images[selectedImage]}
+              src={productImages[selectedImage]}
               alt={product.name}
             />
           </div>
@@ -96,7 +112,7 @@ function LensDetails() {
             <h3>Product Details</h3>
             <p>Product Type: Contact Lenses</p>
             <p>Lens Color: {product.color}</p>
-            <p>Included: {product.kit}</p>
+            <p>Included: {product.kit || "Free Lens Care Kit"}</p>
           </div>
 
           {/* FREE KIT */}
@@ -109,30 +125,29 @@ function LensDetails() {
             </p>
           </div>
 
-         
-         <button
-  className="lens-add-cart-button"
-  type="button"
-  onClick={() => {
-    if (!product.price || Number(product.price) <= 0) {
-      alert("Product price is not available yet.");
-      return;
-    }
+          <button
+            className="lens-add-cart-button"
+            type="button"
+            onClick={() => {
+              if (!product.price || Number(product.price) <= 0) {
+                alert("Product price is not available yet.");
+                return;
+              }
 
-    addToCart({
-      ...product,
-      id: product.id,
-      category: "Contact-Lenses",
-      productType: "Contact Lenses",
-      image: product.images?.[0],
-      price: Number(product.price),
-    });
+              addToCart({
+                ...product,
+                category: "Contact Lenses",
+                displayCategory: "Contact Lenses",
+                productType: "Contact Lenses",
+                image: product.image || productImages[0],
+                price: Number(product.price),
+              });
 
-    alert(`${product.name} added to cart!`);
-  }}
->
-  ADD TO CART
-</button>
+              alert(`${product.name} added to cart!`);
+            }}
+          >
+            ADD TO CART
+          </button>
 
           {/* ACCORDIONS */}
           <div className="lens-accordions">
@@ -161,7 +176,7 @@ function LensDetails() {
               </p>
             </details>
 
-              <details>
+            <details>
               <summary>Shipping & Returns</summary>
 
               <div className="shipping-returns-content">
@@ -229,7 +244,6 @@ function LensDetails() {
 
               </div>
             </details>
-
 
             {/* CUSTOMER REVIEWS */}
             <details>

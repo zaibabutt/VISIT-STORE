@@ -1,22 +1,19 @@
 
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { sunglassesProducts } from "./SunglassesProducts";
 import "./SunglassesDetails.css";
 import { useCart } from "../../context/CartContext";
+import { useProducts } from "../../context/ProductContext";
 
 function SunglassesDetails() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const { products, loading, error } = useProducts();
 
-  const allProducts = [
-    ...sunglassesProducts.men,
-    ...sunglassesProducts.women,
-    ...sunglassesProducts.kids,
-  ];
-
-  const product = allProducts.find(
-    (item) => item.id === Number(id)
+  const product = products.find(
+    (item) =>
+      item.id === id &&
+      item.productType === "Sunglasses"
   );
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -25,18 +22,24 @@ function SunglassesDetails() {
   const [reviewText, setReviewText] = useState("");
   const [reviews, setReviews] = useState([]);
 
+  if (loading) {
+    return <h2>Loading product...</h2>;
+  }
+
+  if (error) {
+    return <h2>Products load nahi ho sake. Please refresh karein.</h2>;
+  }
+
   if (!product) {
     return <h2>Product not found</h2>;
   }
 
-  const productImages = product.images;
+  const productImages =
+    product.images?.length > 0
+      ? product.images
+      : [product.image];
 
-  const category =
-    product.id <= 5
-      ? "Men"
-      : product.id <= 10
-      ? "Women"
-      : "Kids";
+  const category = product.category || "General";
 
   return (
     <section className="sunglasses-details-page">
@@ -96,22 +99,23 @@ function SunglassesDetails() {
           </div>
 
           <button
-  className="sunglasses-add-to-cart"
-  type="button"
-  onClick={() => {
-    addToCart({
-      ...product,
-      category: `Sunglasses-${category}`,
-      productType: "Sunglasses",
-      image: product.images?.[0],
-      price: Number(product.price) || 0,
-    });
+            className="sunglasses-add-to-cart"
+            type="button"
+            onClick={() => {
+              addToCart({
+                ...product,
+                category: `Sunglasses-${category}`,
+                displayCategory: category,
+                productType: "Sunglasses",
+                image: product.image || productImages[0],
+                price: Number(product.price) || 0,
+              });
 
-    alert(`${product.name} added to cart!`);
-  }}
->
-  ADD TO CART
-</button>
+              alert(`${product.name} added to cart!`);
+            }}
+          >
+            ADD TO CART
+          </button>
 
           {/* ACCORDIONS */}
 
@@ -124,7 +128,8 @@ function SunglassesDetails() {
                 for everyday use.
               </p>
             </details>
-  <details>
+
+            <details>
               <summary>Shipping & Returns</summary>
 
               <div className="shipping-returns-content">
@@ -192,7 +197,6 @@ function SunglassesDetails() {
 
               </div>
             </details>
-
 
             <details>
               <summary>Customer Reviews</summary>
@@ -263,7 +267,10 @@ function SunglassesDetails() {
 
               <div className="sunglasses-submitted-reviews">
                 {reviews.map((review, index) => (
-                  <div key={index} className="sunglasses-single-review">
+                  <div
+                    key={index}
+                    className="sunglasses-single-review"
+                  >
                     <h4>{review.name}</h4>
 
                     <p>

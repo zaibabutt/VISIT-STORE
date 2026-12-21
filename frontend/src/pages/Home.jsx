@@ -8,7 +8,6 @@ import LensesHome from "../components/LensesHome";
 function Home() {
   return (
     <main className="home-page">
-         
 
       {/* EXISTING HERO BANNER */}
       <section className="hero-section">
@@ -55,7 +54,7 @@ function Home() {
           <Link to="/men">Men's Glasses</Link>
           <Link to="/kids">Kids' Glasses</Link>
           <Link to="/sunglasses">Sunglasses</Link>
-          <Link to="/contact-lenses">Contact Lenses</Link>
+          <Link to="/lenses">Contact Lenses</Link>
           <Link to="/eyeglasses">Shop All Glasses</Link>
         </div>
       </section>
@@ -106,30 +105,29 @@ function Home() {
         </div>
       </section>
 
-   
-     
-{/* NEW ARRIVALS */}
-<NewArrivals />
+      {/* NEW ARRIVALS */}
+      <NewArrivals />
 
-{/* SUNGLASSES BANNER */}
-<section className="sun-edit-section">
-  <Link
-    to="/sunglasses"
-    className="sun-edit-banner-link"
-    aria-label="Shop Awan Eye Vision sunglasses"
-  >
-    <img
-      src="/images/sunglasses-banner.png"
-      alt="Awan Eye Vision Sunglasses Collection"
-      className="sun-edit-banner"
-    />
-  </Link>
-</section>
+      {/* SUNGLASSES BANNER */}
+      <section className="sun-edit-section">
+        <Link
+          to="/sunglasses"
+          className="sun-edit-banner-link"
+          aria-label="Shop Awan Eye Vision sunglasses"
+        >
+          <img
+            src="/images/sunglasses-banner.png"
+            alt="Awan Eye Vision Sunglasses Collection"
+            className="sun-edit-banner"
+          />
+        </Link>
+      </section>
 
-{/* SUNGLASSES PRODUCTS */}
-<SunglassesHome />
+      {/* SUNGLASSES PRODUCTS */}
+      <SunglassesHome />
 
-<LensesHome />
+      {/* CONTACT LENSES */}
+      <LensesHome />
 
     </main>
   );

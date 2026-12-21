@@ -10,7 +10,8 @@ export function CartProvider({ children }) {
   const addToCart = (product) => {
     setCartItems((currentItems) => {
       const existingItem = currentItems.find(
-        (item) => item.id === product.id &&
+        (item) =>
+          item.id === product.id &&
           item.category === product.category
       );
 
@@ -18,7 +19,10 @@ export function CartProvider({ children }) {
         return currentItems.map((item) =>
           item.id === product.id &&
           item.category === product.category
-            ? { ...item, quantity: item.quantity + 1 }
+            ? {
+                ...item,
+                quantity: Number(item.quantity || 0) + 1,
+              }
             : item
         );
       }
@@ -27,6 +31,7 @@ export function CartProvider({ children }) {
         ...currentItems,
         {
           ...product,
+          price: Number(product.price) || 0,
           quantity: 1,
         },
       ];
@@ -37,19 +42,24 @@ export function CartProvider({ children }) {
   const removeFromCart = (id, category) => {
     setCartItems((items) =>
       items.filter(
-        (item) => !(item.id === id && item.category === category)
+        (item) =>
+          !(item.id === id && item.category === category)
       )
     );
   };
 
   // UPDATE QUANTITY
   const updateQuantity = (id, category, quantity) => {
-    if (quantity < 1) return;
+    const newQuantity = Number(quantity);
+
+    if (!Number.isInteger(newQuantity) || newQuantity < 1) {
+      return;
+    }
 
     setCartItems((items) =>
       items.map((item) =>
         item.id === id && item.category === category
-          ? { ...item, quantity }
+          ? { ...item, quantity: newQuantity }
           : item
       )
     );
@@ -60,13 +70,17 @@ export function CartProvider({ children }) {
     setCartItems([]);
   };
 
+  // TOTAL ITEMS
   const cartCount = cartItems.reduce(
-    (total, item) => total + item.quantity,
+    (total, item) => total + Number(item.quantity || 0),
     0
   );
 
+  // TOTAL PRICE
   const cartTotal = cartItems.reduce(
-    (total, item) => total + Number(item.price || 0) * item.quantity,
+    (total, item) =>
+      total +
+      Number(item.price || 0) * Number(item.quantity || 0),
     0
   );
 

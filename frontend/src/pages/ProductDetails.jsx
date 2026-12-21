@@ -1,16 +1,18 @@
 
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { products } from "../components/NewArrivals";
+import { useProducts } from "../context/ProductContext";
 import { useCart } from "../context/CartContext";
 import "./ProductDetails.css";
 
 function ProductDetails() {
   const { id } = useParams();
+
+  const { products, loading, error } = useProducts();
   const { addToCart } = useCart();
 
   const product = products.find(
-    (item) => item.id === Number(id)
+    (item) => item.id === id && item.productType === "Eyeglasses"
   );
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -19,16 +21,26 @@ function ProductDetails() {
   const [reviewText, setReviewText] = useState("");
   const [reviews, setReviews] = useState([]);
 
+  if (loading) {
+    return <h2>Loading product...</h2>;
+  }
+
+  if (error) {
+    return <h2>Unable to load product. Please refresh.</h2>;
+  }
+
   if (!product) {
     return <h2>Product not found</h2>;
   }
 
-  const productImages = product.images || [product.image];
+  const productImages =
+    product.images?.length > 0 ? product.images : [product.image];
 
   const handleAddToCart = () => {
     addToCart({
       ...product,
       category: `Eyeglasses-${product.category || "General"}`,
+      displayCategory: product.category,
       productType: "Eyeglasses",
       image: product.image || productImages[0],
       price: Number(product.price) || 0,
@@ -75,12 +87,13 @@ function ProductDetails() {
           </p>
 
           <p className="product-description-text">
-            Discover style and comfort with these {product.name} eyeglasses.
+            {product.description ||
+              `Discover style and comfort with these ${product.name} eyeglasses.`}
           </p>
 
           <div className="product-details-options">
             <h3>Product Details</h3>
-            <p>Brand: {product.name}</p>
+            <p>Brand: {product.brand || product.name}</p>
             <p>Category: {product.category}</p>
             <p>Product Type: Eyeglasses</p>
           </div>
@@ -98,80 +111,78 @@ function ProductDetails() {
             <details>
               <summary>Description</summary>
               <p>
-                Stylish {product.name} eyeglasses designed for
-                everyday use.
+                {product.description ||
+                  `Stylish ${product.name} eyeglasses designed for everyday use.`}
               </p>
             </details>
 
-           
-<details>
-  <summary>Shipping & Returns</summary>
+            <details>
+              <summary>Shipping & Returns</summary>
 
-  <div className="shipping-returns-content">
+              <div className="shipping-returns-content">
 
-    <h4>Shipping Information</h4>
-    <p>We deliver across Pakistan.</p>
-    <p>Cash on Delivery: Available</p>
+                <h4>Shipping Information</h4>
+                <p>We deliver across Pakistan.</p>
+                <p>Cash on Delivery: Available</p>
 
-    <h4>Payment Methods</h4>
+                <h4>Payment Methods</h4>
 
-    <div className="shipping-payment-methods">
+                <div className="shipping-payment-methods">
 
-      <div className="shipping-payment-item">
-        <img
-          src="/images/payments/EASYPAISA.png"
-          alt="Easypaisa"
-        />
-        <span className="payment-available">
-          Available
-        </span>
-      </div>
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/EASYPAISA.png"
+                      alt="Easypaisa"
+                    />
+                    <span className="payment-available">
+                      Available
+                    </span>
+                  </div>
 
-      <div className="shipping-payment-item">
-        <img
-          src="/images/payments/JAZZCASH.png"
-          alt="JazzCash"
-        />
-        <span className="payment-coming-soon">
-          Coming Soon
-        </span>
-      </div>
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/JAZZCASH.png"
+                      alt="JazzCash"
+                    />
+                    <span className="payment-coming-soon">
+                      Coming Soon
+                    </span>
+                  </div>
 
-      <div className="shipping-payment-item">
-        <img
-          src="/images/payments/VISA.png"
-          alt="Visa"
-        />
-        <span className="payment-coming-soon">
-          Coming Soon
-        </span>
-      </div>
+                  <div className="shipping-payment-item">
+                    <img
+                      src="/images/payments/VISA.png"
+                      alt="Visa"
+                    />
+                    <span className="payment-coming-soon">
+                      Coming Soon
+                    </span>
+                  </div>
 
-    </div>
+                </div>
 
-    <h4>Returns & Exchanges</h4>
+                <h4>Returns & Exchanges</h4>
 
-    <p>
-      If you receive a damaged or incorrect product,
-      please contact our customer support.
-    </p>
+                <p>
+                  If you receive a damaged or incorrect product,
+                  please contact our customer support.
+                </p>
 
-    <p>
-      For return or exchange assistance, contact us
-      through WhatsApp.
-    </p>
+                <p>
+                  For return or exchange assistance, contact us
+                  through WhatsApp.
+                </p>
 
-    <a
-      href="https://wa.me/923190451497"
-      target="_blank"
-      rel="noreferrer"
-    >
-      Contact Support
-    </a>
+                <a
+                  href="https://wa.me/923190451497"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Contact Support
+                </a>
 
-  </div>
-</details>
-
+              </div>
+            </details>
 
             <details>
               <summary>Customer Reviews</summary>

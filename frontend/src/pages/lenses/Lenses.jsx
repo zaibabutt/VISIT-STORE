@@ -1,9 +1,15 @@
 
 import { Link } from "react-router-dom";
-import { lensesProducts } from "./LensesProducts";
+import { useProducts } from "../../context/ProductContext";
 import "./Lenses.css";
 
 function Lenses() {
+  const { products: allProducts, loading, error } = useProducts();
+
+  const lensesProducts = allProducts.filter(
+    (product) => product.productType === "Contact Lenses"
+  );
+
   return (
     <main className="lenses-page">
 
@@ -27,35 +33,43 @@ function Lenses() {
           <span>Choose your favorite eye color</span>
         </div>
 
-        <div className="lenses-products-grid">
+        {loading ? (
+          <p>Loading products...</p>
+        ) : error ? (
+          <p>Products load nahi ho sake. Please refresh karein.</p>
+        ) : lensesProducts.length === 0 ? (
+          <p>No lenses available right now.</p>
+        ) : (
+          <div className="lenses-products-grid">
 
-          {lensesProducts.map((product) => (
-            <Link
-              to={`/lenses/product/${product.id}`}
-              className="lens-product-card"
-              key={product.id}
-            >
-              <div className="lens-product-image">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                />
-              </div>
+            {lensesProducts.map((product) => (
+              <Link
+                to={`/lenses/product/${product.id}`}
+                className="lens-product-card"
+                key={product.id}
+              >
+                <div className="lens-product-image">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                  />
+                </div>
 
-              <div className="lens-product-info">
-                
-                <p>{product.color}</p>
+                <div className="lens-product-info">
 
-                <span className="lens-product-price">
-                  Rs. {product.price.toLocaleString("en-PK")}
-                </span>
-              </div>
+                  <p>{product.color || product.name}</p>
 
-            </Link>
-          ))}
+                  <span className="lens-product-price">
+                    Rs. {product.price.toLocaleString("en-PK")}
+                  </span>
+                </div>
 
-        </div>
+              </Link>
+            ))}
+
+          </div>
+        )}
       </section>
 
     </main>

@@ -1,18 +1,20 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
-import { products } from "../components/NewArrivals";
+import { useProducts } from "../context/ProductContext";
 import { useWishlist } from "../context/WishlistContext";
 import "./CategoryPage.css";
 
 function CategoryPage({ category }) {
+  const { products: allProducts, loading, error } = useProducts();
+
   const { addToWishlist, removeFromWishlist, isInWishlist } =
     useWishlist();
 
-  const categoryProducts = products.filter((product) =>
-    category === "All"
-      ? true
-      : product.category.toLowerCase() === category.toLowerCase()
+  const categoryProducts = allProducts.filter(
+    (product) =>
+      product.productType === "Eyeglasses" &&
+      (category === "All" ||
+        product.category?.toLowerCase() === category.toLowerCase())
   );
 
   const banners = {
@@ -25,20 +27,19 @@ function CategoryPage({ category }) {
     event.preventDefault();
     event.stopPropagation();
 
-    const productCategory = `Eyeglasses-${product.category || "General"}`;
-
-    const wishlistProduct = {
-      ...product,
-      category: productCategory,
-      productType: "Eyeglasses",
-      image: product.image,
-      price: Number(product.price) || 0,
-    };
+    const productCategory = `Eyeglasses-${product.category}`;
 
     if (isInWishlist(product.id, productCategory)) {
       removeFromWishlist(product.id, productCategory);
     } else {
-      addToWishlist(wishlistProduct);
+      addToWishlist({
+        ...product,
+        category: productCategory,
+        displayCategory: product.category,
+        productType: "Eyeglasses",
+        image: product.image,
+        price: Number(product.price) || 0,
+      });
     }
   };
 
@@ -63,10 +64,14 @@ function CategoryPage({ category }) {
         <span>Explore Our Collection</span>
       </div>
 
-      {categoryProducts.length > 0 ? (
+      {loading ? (
+        <p>Loading products...</p>
+      ) : error ? (
+        <p>Products load nahi ho sake. Please refresh karein.</p>
+      ) : categoryProducts.length > 0 ? (
         <div className="category-products-grid">
           {categoryProducts.map((product) => {
-            const productCategory = `Eyeglasses-${product.category || "General"}`;
+            const productCategory = `Eyeglasses-${product.category}`;
             const saved = isInWishlist(product.id, productCategory);
 
             return (
@@ -80,10 +85,16 @@ function CategoryPage({ category }) {
 
                   <button
                     type="button"
-                    className={`category-wishlist-btn ${saved ? "active" : ""}`}
+                    className={`category-wishlist-btn ${
+                      saved ? "active" : ""
+                    }`}
                     onClick={(event) => toggleWishlist(event, product)}
-                    aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
-                    title={saved ? "Remove from Wishlist" : "Add to Wishlist"}
+                    aria-label={
+                      saved ? "Remove from wishlist" : "Add to wishlist"
+                    }
+                    title={
+                      saved ? "Remove from Wishlist" : "Add to Wishlist"
+                    }
                   >
                     {saved ? "♥" : "♡"}
                   </button>

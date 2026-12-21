@@ -13,13 +13,13 @@ function Cart() {
 
   return (
     <main className="cart-page">
-     <div className="cart-container">
+      <div className="cart-container">
 
-  <Link to="/eyeglasses" className="cart-back-button">
-    ← Continue Shopping
-  </Link>
+        <Link to="/eyeglasses" className="cart-back-button">
+          ← Continue Shopping
+        </Link>
 
-  <h1>My Shopping Cart</h1>
+        <h1>My Shopping Cart</h1>
 
         {cartItems.length === 0 ? (
           <div className="empty-cart">
@@ -42,7 +42,13 @@ function Cart() {
 
                   <div className="cart-product-info">
                     <h3>{item.name}</h3>
-                    <p>{item.productType || item.category}</p>
+
+                    <p>
+                      {item.displayCategory ||
+                        item.productType ||
+                        item.category}
+                    </p>
+
                     <strong>
                       Rs. {Number(item.price || 0).toLocaleString("en-PK")}
                     </strong>
@@ -56,6 +62,7 @@ function Cart() {
                             item.quantity - 1
                           )
                         }
+                        aria-label="Decrease quantity"
                       >
                         −
                       </button>
@@ -70,6 +77,7 @@ function Cart() {
                             item.quantity + 1
                           )
                         }
+                        aria-label="Increase quantity"
                       >
                         +
                       </button>
@@ -86,8 +94,9 @@ function Cart() {
                   </div>
 
                   <div className="cart-item-total">
-                    Rs. {(Number(item.price || 0) * item.quantity)
-                      .toLocaleString("en-PK")}
+                    Rs. {(
+                      Number(item.price || 0) * item.quantity
+                    ).toLocaleString("en-PK")}
                   </div>
                 </div>
               ))}
@@ -95,17 +104,22 @@ function Cart() {
 
             <div className="cart-summary">
               <h2>Order Summary</h2>
+
               <p>
-                Total Items: {cartItems.reduce(
-                  (total, item) => total + item.quantity, 0
+                Total Items:{" "}
+                {cartItems.reduce(
+                  (total, item) => total + item.quantity,
+                  0
                 )}
               </p>
+
               <h3>
                 Total: Rs. {cartTotal.toLocaleString("en-PK")}
               </h3>
-<Link to="/checkout" className="checkout-button">
-  PROCEED TO CHECKOUT
-</Link>
+
+              <Link to="/checkout" className="checkout-button">
+                PROCEED TO CHECKOUT
+              </Link>
             </div>
           </>
         )}

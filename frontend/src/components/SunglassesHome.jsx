@@ -1,12 +1,14 @@
 
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { sunglassesProducts } from "../pages/sunglasses/SunglassesProducts";
 import { useWishlist } from "../context/WishlistContext";
+import { useProducts } from "../context/ProductContext";
 import "./NewArrivals.css";
 
 function SunglassesHome() {
   const sliderRef = useRef(null);
+
+  const { products, loading, error } = useProducts();
 
   const {
     addToWishlist,
@@ -14,11 +16,9 @@ function SunglassesHome() {
     isInWishlist,
   } = useWishlist();
 
-  const allSunglasses = [
-    ...sunglassesProducts.men.map((p) => ({ ...p, category: "Men" })),
-    ...sunglassesProducts.women.map((p) => ({ ...p, category: "Women" })),
-    ...sunglassesProducts.kids.map((p) => ({ ...p, category: "Kids" })),
-  ];
+  const allSunglasses = products.filter(
+    (product) => product.productType === "Sunglasses"
+  );
 
   const moveSlider = (direction) => {
     if (sliderRef.current) {
@@ -41,8 +41,9 @@ function SunglassesHome() {
       addToWishlist({
         ...product,
         category: productCategory,
+        displayCategory: product.category,
         productType: "Sunglasses",
-        image: product.images[0],
+        image: product.image || product.images?.[0],
         price: Number(product.price) || 0,
       });
     }
@@ -74,48 +75,58 @@ function SunglassesHome() {
         </button>
 
         <div className="new-arrivals-slider" ref={sliderRef}>
-          {allSunglasses.map((product) => {
-            const productCategory = `Sunglasses-${product.category}`;
-            const saved = isInWishlist(product.id, productCategory);
+          {loading ? (
+            <p>Loading sunglasses...</p>
+          ) : error ? (
+            <p>Unable to load sunglasses.</p>
+          ) : allSunglasses.length === 0 ? (
+            <p>No sunglasses available.</p>
+          ) : (
+            allSunglasses.map((product) => {
+              const productCategory = `Sunglasses-${product.category}`;
+              const saved = isInWishlist(product.id, productCategory);
 
-            return (
-              <div
-                className="arrival-product-card"
-                key={`${product.category}-${product.id}`}
-              >
-                <div className="arrival-image-box">
-                  <Link to={`/sunglasses/product/${product.id}`}>
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="arrival-product-image"
-                      loading="lazy"
-                    />
-                  </Link>
-
-                  <button
-                    type="button"
-                    className="arrival-wishlist-btn"
-                    onClick={(event) => toggleWishlist(event, product)}
-                    aria-label="Add to Wishlist"
-                  >
-                    {saved ? "♥" : "♡"}
-                  </button>
-                </div>
-
-                <Link
-                  to={`/sunglasses/product/${product.id}`}
-                  className="arrival-product-info"
+              return (
+                <div
+                  className="arrival-product-card"
+                  key={product.id}
                 >
-                  <p className="arrival-category">{product.category}</p>
-                  <h3>{product.name}</h3>
-                  <p className="arrival-price">
-                    Rs. {product.price.toLocaleString("en-PK")}
-                  </p>
-                </Link>
-              </div>
-            );
-          })}
+                  <div className="arrival-image-box">
+                    <Link to={`/sunglasses/product/${product.id}`}>
+                      <img
+                        src={product.image || product.images?.[0]}
+                        alt={product.name}
+                        className="arrival-product-image"
+                        loading="lazy"
+                      />
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="arrival-wishlist-btn"
+                      onClick={(event) => toggleWishlist(event, product)}
+                      aria-label="Add to Wishlist"
+                    >
+                      {saved ? "♥" : "♡"}
+                    </button>
+                  </div>
+
+                  <Link
+                    to={`/sunglasses/product/${product.id}`}
+                    className="arrival-product-info"
+                  >
+                    <p className="arrival-category">
+                      {product.category}
+                    </p>
+                    <h3>{product.name}</h3>
+                    <p className="arrival-price">
+                      Rs. {product.price.toLocaleString("en-PK")}
+                    </p>
+                  </Link>
+                </div>
+              );
+            })
+          )}
         </div>
 
         <button

@@ -1,18 +1,24 @@
 
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { lensesProducts } from "../pages/lenses/LensesProducts";
 import { useWishlist } from "../context/WishlistContext";
+import { useProducts } from "../context/ProductContext";
 import "./LensesHome.css";
 
 function LensesHome() {
   const sliderRef = useRef(null);
+
+  const { products, loading, error } = useProducts();
 
   const {
     addToWishlist,
     removeFromWishlist,
     isInWishlist,
   } = useWishlist();
+
+  const lensesProducts = products.filter(
+    (product) => product.productType === "Contact Lenses"
+  );
 
   const moveSlider = (direction) => {
     if (sliderRef.current) {
@@ -35,8 +41,9 @@ function LensesHome() {
       addToWishlist({
         ...product,
         category: productCategory,
+        displayCategory: "Contact Lenses",
         productType: "Contact Lenses",
-        image: product.image,
+        image: product.image || product.images?.[0],
         price: Number(product.price) || 0,
       });
     }
@@ -70,46 +77,57 @@ function LensesHome() {
         </button>
 
         <div className="new-arrivals-slider" ref={sliderRef}>
-          {lensesProducts.map((product) => {
-            const saved = isInWishlist(product.id, "Contact Lenses");
+          {loading ? (
+            <p>Loading contact lenses...</p>
+          ) : error ? (
+            <p>Unable to load contact lenses.</p>
+          ) : lensesProducts.length === 0 ? (
+            <p>No contact lenses available.</p>
+          ) : (
+            lensesProducts.map((product) => {
+              const saved = isInWishlist(
+                product.id,
+                "Contact Lenses"
+              );
 
-            return (
-              <div
-                className="arrival-product-card"
-                key={product.id}
-              >
-                <div className="arrival-image-box">
-                  <Link to={`/lenses/product/${product.id}`}>
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="arrival-product-image"
-                      loading="lazy"
-                    />
-                  </Link>
-
-                  <button
-                    type="button"
-                    className={`arrival-wishlist-btn ${saved ? "active" : ""}`}
-                    onClick={(event) => toggleWishlist(event, product)}
-                    aria-label="Add to Wishlist"
-                  >
-                    {saved ? "♥" : "♡"}
-                  </button>
-                </div>
-
-                <Link
-                  to={`/lenses/product/${product.id}`}
-                  className="arrival-product-info"
+              return (
+                <div
+                  className="arrival-product-card"
+                  key={product.id}
                 >
-                  <h3>{product.name}</h3>
-                  <p className="arrival-category">
-                    {product.color}
-                  </p>
-                </Link>
-              </div>
-            );
-          })}
+                  <div className="arrival-image-box">
+                    <Link to={`/lenses/product/${product.id}`}>
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="arrival-product-image"
+                        loading="lazy"
+                      />
+                    </Link>
+
+                    <button
+                      type="button"
+                      className={`arrival-wishlist-btn ${saved ? "active" : ""}`}
+                      onClick={(event) => toggleWishlist(event, product)}
+                      aria-label="Add to Wishlist"
+                    >
+                      {saved ? "♥" : "♡"}
+                    </button>
+                  </div>
+
+                  <Link
+                    to={`/lenses/product/${product.id}`}
+                    className="arrival-product-info"
+                  >
+                    <h3>{product.name}</h3>
+                    <p className="arrival-category">
+                      {product.color}
+                    </p>
+                  </Link>
+                </div>
+              );
+            })
+          )}
         </div>
 
         <button

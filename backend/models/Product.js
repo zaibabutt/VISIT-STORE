@@ -3,6 +3,14 @@ const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
   {
+    // Original frontend product ID
+    frontendId: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+
     name: {
       type: String,
       required: true,
@@ -12,12 +20,36 @@ const productSchema = new mongoose.Schema(
     productType: {
       type: String,
       required: true,
-      enum: ["Eyeglasses", "Sunglasses", "Contact Lenses", "Eye Care"],
+      enum: [
+        "Eyeglasses",
+        "Sunglasses",
+        "Contact Lenses",
+        "Eye Care",
+      ],
     },
 
     category: {
-      type: String,
+      type: [String],
       required: true,
+      validate: {
+        validator: (categories) => categories.length > 0,
+        message: "At least one category is required.",
+      },
+    },
+
+    brand: {
+      type: String,
+      default: "",
+    },
+
+    color: {
+      type: String,
+      default: "",
+    },
+
+    kit: {
+      type: String,
+      default: "",
     },
 
     price: {

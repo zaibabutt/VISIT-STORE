@@ -1,9 +1,26 @@
+
 import { Link } from "react-router-dom";
 import { useWishlist } from "../context/WishlistContext";
 import "./Wishlist.css";
 
 function Wishlist() {
   const { wishlistItems, removeFromWishlist } = useWishlist();
+
+  const getProductLink = (product) => {
+    if (product.productType === "Sunglasses") {
+      return `/sunglasses/product/${product.id}`;
+    }
+
+    if (product.productType === "Contact Lenses") {
+      return `/lenses/product/${product.id}`;
+    }
+
+    if (product.productType === "Eye Care") {
+      return "/eyecare";
+    }
+
+    return `/product/${product.id}`;
+  };
 
   return (
     <div className="wishlist-page">
@@ -28,15 +45,7 @@ function Wishlist() {
               className="wishlist-card"
               key={`${product.category}-${product.id}`}
             >
-              <Link
-                to={
-                  product.productType === "Sunglasses"
-                    ? `/sunglasses/product/${product.id}`
-                    : product.productType === "Contact Lenses"
-                    ? `/lenses/product/${product.id}`
-                    : `/product/${product.id}`
-                }
-              >
+              <Link to={getProductLink(product)}>
                 <img
                   src={product.image || product.images?.[0]}
                   alt={product.name}

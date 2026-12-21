@@ -9,6 +9,7 @@ const connectDB = require("./config/db");
 
 const productRoutes = require("./routes/productRoutes");
 const authRoutes = require("./routes/authRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 // CORS Configuration
 const allowedOrigins = [
@@ -38,6 +39,7 @@ connectDB();
 // Routes
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

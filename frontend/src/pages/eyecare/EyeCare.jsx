@@ -3,13 +3,34 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./EyeCare.css";
 import { useCart } from "../../context/CartContext";
+import { useProducts } from "../../context/ProductContext";
 
 function EyeCare() {
   const [rating, setRating] = useState(0);
   const [reviewName, setReviewName] = useState("");
   const [reviewText, setReviewText] = useState("");
   const [reviews, setReviews] = useState([]);
+
   const { addToCart } = useCart();
+  const { products, loading, error } = useProducts();
+
+  const product = products.find(
+    (item) =>
+      item.id === "eyecare-1" &&
+      item.productType === "Eye Care"
+  );
+
+  if (loading) {
+    return <h2>Loading product...</h2>;
+  }
+
+  if (error) {
+    return <h2>Product load nahi ho saka. Please refresh karein.</h2>;
+  }
+
+  if (!product) {
+    return <h2>Eye Care product not found</h2>;
+  }
 
   return (
     <section className="eyecare-page">
@@ -20,8 +41,8 @@ function EyeCare() {
 
         <div className="eyecare-product-image">
           <img
-            src="/images/eyecare/solite-bottle.png"
-            alt="Solite Eye Care Solution"
+            src={product.image}
+            alt={product.name}
           />
         </div>
 
@@ -33,41 +54,43 @@ function EyeCare() {
             EYE CARE
           </p>
 
-          <h1>SOLITE – Eye Care Solution</h1>
+          <h1>{product.name}</h1>
 
           <p className="eyecare-price">
-             Rs. 400
+            Rs. {product.price.toLocaleString("en-PK")}
           </p>
 
           <p className="eyecare-short-description">
-            Everyday care for clean and comfortable lenses.
+            {product.description ||
+              "Everyday care for clean and comfortable lenses."}
           </p>
 
           <div className="eyecare-details">
             <h3>Product Details</h3>
-            <p>Brand: Solite</p>
+            <p>Brand: {product.brand || "Solite"}</p>
             <p>Category: Eye Care</p>
             <p>Product Type: Eye Care Solution</p>
           </div>
 
-         <button
-  className="eyecare-cart-button"
-  type="button"
-  onClick={() => {
-    addToCart({
-      id: 1,
-      name: "SOLITE – Eye Care Solution",
-      category: "EyeCare",
-      productType: "Eye Care Solution",
-      image: "/images/eyecare/solite-bottle.png",
-      price: 400,
-    });
+          <button
+            className="eyecare-cart-button"
+            type="button"
+            onClick={() => {
+              addToCart({
+                ...product,
+                category: "EyeCare",
+                displayCategory: "Eye Care",
+                productType: "Eye Care",
+                image: product.image,
+                price: Number(product.price) || 0,
+              });
 
-    alert("SOLITE added to cart!");
-  }}
->
-  ADD TO CART
-</button>
+              alert(`${product.name} added to cart!`);
+            }}
+          >
+            ADD TO CART
+          </button>
+
           {/* ACCORDIONS */}
 
           <div className="eyecare-accordions">
@@ -75,12 +98,12 @@ function EyeCare() {
             <details>
               <summary>Description</summary>
               <p>
-                Everyday care for clean and comfortable lenses.
-                Please follow the instructions printed on the bottle.
+                {product.description ||
+                  "Everyday care for clean and comfortable lenses. Please follow the instructions printed on the bottle."}
               </p>
             </details>
 
-             <details>
+            <details>
               <summary>Shipping & Returns</summary>
 
               <div className="shipping-returns-content">
@@ -148,7 +171,6 @@ function EyeCare() {
 
               </div>
             </details>
-
 
             <details>
               <summary>Customer Reviews</summary>

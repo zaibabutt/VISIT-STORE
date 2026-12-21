@@ -6,10 +6,13 @@ const API_URL = "https://visit-store-xzfr.vercel.app/api/auth";
 
 function Account() {
   const [isLogin, setIsLogin] = useState(true);
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -35,9 +38,7 @@ function Account() {
 
       const response = await fetch(`${API_URL}/${endpoint}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
 
@@ -62,6 +63,32 @@ function Account() {
       }
 
       setShowPassword(false);
+    } catch (error) {
+      setMessage(error.message || "Unable to connect to server.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async (event) => {
+    event.preventDefault();
+    setMessage("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${API_URL}/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to send reset link.");
+      }
+
+      setMessage(data.message);
     } catch (error) {
       setMessage(error.message || "Unable to connect to server.");
     } finally {
@@ -94,11 +121,9 @@ function Account() {
           {loggedInUser ? (
             <>
               <h2>Welcome, {loggedInUser.fullName}!</h2>
-
               <p className="account-subtitle">
                 You are successfully logged in.
               </p>
-
               <p>Email: {loggedInUser.email}</p>
 
               <button
@@ -108,6 +133,48 @@ function Account() {
               >
                 LOGOUT
               </button>
+            </>
+          ) : isForgotPassword ? (
+            <>
+              <h2>Forgot Password?</h2>
+              <p className="account-subtitle">
+                Enter your registered email address. We will send you a
+                password reset link.
+              </p>
+
+              <form onSubmit={handleForgotPassword}>
+                <div className="account-input-group">
+                  <label>Email Address</label>
+                  <input
+                    type="email"
+                    placeholder="Enter your registered email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="account-submit-btn"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "PLEASE WAIT..." : "SEND RESET LINK"}
+                </button>
+              </form>
+
+              <p className="account-switch">
+                Remember your password?
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsForgotPassword(false);
+                    setMessage("");
+                  }}
+                >
+                  {" "}Back to Login
+                </button>
+              </p>
             </>
           ) : (
             <>
@@ -230,11 +297,10 @@ function Account() {
                   <div className="account-forgot">
                     <button
                       type="button"
-                      onClick={() =>
-                        setMessage(
-                          "Password recovery will be available soon."
-                        )
-                      }
+                      onClick={() => {
+                        setIsForgotPassword(true);
+                        setMessage("");
+                      }}
                     >
                       Forgot Password?
                     </button>
@@ -276,9 +342,11 @@ function Account() {
           {message && (
             <p
               style={{
-                color: message.toLowerCase().includes("successful")
-                  ? "green"
-                  : "#d93025",
+                color:
+                  message.toLowerCase().includes("successful") ||
+                  message.toLowerCase().includes("will be sent")
+                    ? "green"
+                    : "#d93025",
                 marginTop: "15px",
                 textAlign: "center",
               }}
